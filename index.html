@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Diet Diary / Dnevnik Ishrane</title>
   <style>
+    /* OSNOVNE BOJE I PROMENLJIVE TEME */
     :root {
       --bg: #0e1117;
       --card: #1e2430;
@@ -37,6 +38,7 @@
       padding: 20px 16px 48px;
     }
 
+    /* IZBOR JEZIKA */
     .lang-top {
       margin-bottom: 14px;
     }
@@ -87,6 +89,7 @@
       border-color: var(--green);
     }
 
+    /* ZAGLAVLJE APLIKACIJE */
     .hero {
       text-align: center;
       margin: 10px 0 18px;
@@ -103,6 +106,11 @@
       color: var(--text);
       font-size: 1.2rem;
       font-weight: 400;
+    }
+
+    /* OZBILJAN ZAGLAVLJE SAMO ZA PDF / ŠTAMPU */
+    .print-header {
+      display: none;
     }
 
     .notes-box {
@@ -139,6 +147,7 @@
       white-space: pre-line;
     }
 
+    /* KOMBINOVANO POLJE ZA PRETRAGU I IZBOR NAMIRNICE */
     .combo-wrap {
       position: relative;
       width: 100%;
@@ -230,6 +239,7 @@
     .val-ok { color: var(--green); }
     .val-high { color: var(--red); }
 
+    /* DUGMAD */
     button.action-btn {
       font-weight: 900;
       cursor: pointer;
@@ -271,6 +281,61 @@
       cursor: pointer;
     }
 
+    /* PODACI O PACIJENTU ZA LEKARA I PDF */
+    .patient-bar {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .patient-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .patient-field label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .patient-field input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      width: 100%;
+    }
+
+    .patient-date {
+      text-align: right;
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-bottom: 9px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 620px) {
+      .patient-bar {
+        grid-template-columns: 1fr;
+      }
+      .patient-date {
+        text-align: left;
+        padding-bottom: 0;
+      }
+    }
+
+    /* DNEVNI ZBIR I KARTICE */
     .totals-heading {
       margin: 18px 0 12px;
       font-size: 1.15rem;
@@ -319,6 +384,7 @@
       color: var(--red);
     }
 
+    /* TABELA UNOSA */
     .table-wrap {
       overflow-x: auto;
       background: var(--card);
@@ -373,6 +439,7 @@
       margin-top: 8px;
     }
 
+    /* FUTER */
     .footer-box {
       text-align: center;
       line-height: 1.4;
@@ -398,29 +465,88 @@
       font-size: 0.78rem;
     }
 
+    /* PODEŠAVANJA ZA PDF I ŠTAMPANJE */
     @media print {
       body {
-        background: #ffffff;
-        color: #000000;
-        padding-bottom: 0;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding-bottom: 0 !important;
       }
-      .no-print { display: none !important; }
-      .table-wrap, .total-item {
-        background: #ffffff;
-        color: #000000;
-        border: 1px solid #cbd5e1;
+      .no-print,
+      .hero {
+        display: none !important;
+      }
+      .print-header {
+        display: block !important;
+        background: #15803d !important;
+        color: #ffffff !important;
+        padding: 12px 16px;
+        border-radius: 6px;
+        margin-bottom: 14px;
+        text-align: center;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-header h2 {
+        margin: 0;
+        font-size: 1.25rem;
+        letter-spacing: 0.5px;
+      }
+      .print-header p {
+        margin: 3px 0 0;
+        font-size: 0.88rem;
+        opacity: 0.95;
+      }
+      .patient-bar {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        grid-template-columns: 1.5fr 1fr auto !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .patient-field label,
+      .patient-date {
+        color: #0f172a !important;
+      }
+      .patient-field input {
+        background: transparent !important;
+        color: #0f172a !important;
+        border: none !important;
+        padding: 2px 0 !important;
+        font-weight: 800 !important;
+      }
+      .table-wrap,
+      .total-item,
+      #gaugesRow > div {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      #gaugesRow > div > div:first-child {
+        color: #0f172a !important;
+      }
+      #gaugesRow svg text {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
       th {
-        background: #f1f5f9;
-        color: #0f172a;
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
-      .total-val, .val-ok { color: #15803d; }
-      .total-item.over .total-val, .val-high { color: #b91c1c; }
+      .total-val, .val-ok { color: #15803d !important; }
+      .total-item.over .total-val, .val-high { color: #b91c1c !important; }
+      .footer-title { color: #0f172a !important; }
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- IZBOR JEZIKA -->
     <div class="lang-top no-print">
       <div class="lang-title">🌐 Jezik / Language / Idioma / Sprache</div>
       <div class="lang-flags">
@@ -442,10 +568,17 @@
       </div>
     </div>
 
+    <!-- ZAGLAVLJE NA EKRANU -->
     <header class="hero">
       <h1 id="appTitle">♠️♥️Dnevnik Ishrane♦️♣️</h1>
       <p class="subtitle" id="appSubtitle">provera nivoa minerala u namirnicama sa zbirom dnevnog unosa</p>
     </header>
+
+    <!-- OZBILJAN ZAGLAVLJE ZA PDF / ŠTAMPU -->
+    <div class="print-header" id="printHeader">
+      <h2 id="printHeaderTitle">DNEVNIK ISHRANE I UNOSA MINERALA</h2>
+      <p id="printHeaderSub">Izveštaj dnevnog unosa kalijuma, fosfora i natrijuma</p>
+    </div>
 
     <div class="notes-box no-print">
       <p id="unitNote">⚠️ Vrednosti minerala u tabeli su izražene u miligramima (mg) na 100 grama namirnice.</p>
@@ -456,6 +589,7 @@
 
     <hr class="divider no-print" />
 
+    <!-- KORAK 1: IZBOR NAMIRNICE -->
     <section class="no-print">
       <h2 class="step-title" id="step1Title">🔍 Korak 1: Izaberite namirnicu (Lista je sortirana po abecedi A-Z)</h2>
       <div class="combo-wrap" id="comboWrap">
@@ -476,6 +610,7 @@
 
     <hr class="divider no-print" />
 
+    <!-- KORAK 2: KOLIČINA U GRAMIMA -->
     <section class="no-print">
       <h2 class="step-title" id="step2Title">⚖️ Korak 2: Upišite količinu namirnice u gramima</h2>
       <div class="field" style="margin-bottom: 14px;">
@@ -484,9 +619,26 @@
       <button id="addBtn" class="action-btn btn-green" type="button">➕ Dodaj obrok u moj dnevnik</button>
     </section>
 
+    <!-- DNEVNIK, PODACI O PACIJENTU, ZBIR I NIVELATORI -->
     <section id="diarySection">
       <hr class="divider" />
       <h2 class="step-title" id="tableTitle">📋 Vaš današnji dnevnik ishrane i uneti obroci</h2>
+
+      <!-- PODACI O PACIJENTU ZA DOKTORA I PDF -->
+      <div id="patientPrintBar" class="patient-bar">
+        <div class="patient-field">
+          <label for="patientName" id="lblPatientName">Ime i prezime:</label>
+          <input type="text" id="patientName" placeholder="npr. Petar Petrović" autocomplete="name" />
+        </div>
+        <div class="patient-field">
+          <label for="patientYear" id="lblPatientYear">Godina rođenja:</label>
+          <input type="number" id="patientYear" placeholder="npr. 1965" min="1900" max="2026" />
+        </div>
+        <div class="patient-date">
+          <span id="lblReportDate">Datum:</span>
+          <strong id="reportDateVal"></strong>
+        </div>
+      </div>
 
       <div class="table-wrap">
         <table>
@@ -521,9 +673,9 @@
         </div>
       </div>
 
-<div id="gaugesRow" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:14px;"></div>
+      <!-- KRUŽNI SVG NIVELATORI -->
+      <div id="gaugesRow" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:14px;"></div>
 
-      
       <div class="actions-stack no-print">
         <button id="undoBtn" class="action-btn btn-secondary" type="button">↩️ Obriši poslednji</button>
         <div class="actions-row">
@@ -535,6 +687,7 @@
 
     <hr class="divider" />
 
+    <!-- FUTER -->
     <footer class="footer-box">
       <p class="footer-title">♣️♦️♥️♠️ MAGICOMP &amp; AI Gemini</p>
       <p class="footer-contact">magy@usa.com &nbsp;&nbsp;|&nbsp;&nbsp; Tel.+38163310850</p>
@@ -543,13 +696,22 @@
   </div>
 
   <script>
+    // PREPORUČENI DNEVNI LIMITI I PRAGOVI UPOZORENJA NA 100g
     const LIMITS = { k: 1500, p: 1000, na: 2000 };
     const WARN_100G = { k: 200, p: 150, na: 400 };
 
+    // PREVODI ZA SVE JEZIKE
     const I18N = {
       sr: {
         title: "♠️♥️Dnevnik Ishrane♦️♣️",
         subtitle: "provera nivoa minerala u namirnicama sa zbirom dnevnog unosa",
+        printTitle: "DNEVNIK ISHRANE I UNOSA MINERALA",
+        printSub: "Izveštaj dnevnog unosa kalijuma, fosfora i natrijuma",
+        patientName: "Ime i prezime:",
+        patientNamePh: "npr. Petar Petrović",
+        patientYear: "Godina rođenja:",
+        patientYearPh: "npr. 1965",
+        reportDate: "Datum:",
         unitNote: "⚠️ Vrednosti minerala u tabeli su izražene u miligramima (mg) na 100 grama namirnice.",
         dailyNote: "ℹ️ Preporučeni dnevni unos: Kalijum 1200-1500mg | Fosfor 800-1000mg | Natrijum max 1500-2000mg",
         step1Title: "🔍 Korak 1: Izaberite namirnicu (Lista je sortirana po abecedi A-Z)",
@@ -579,6 +741,13 @@
       en: {
         title: "♠️♥️Diet Diary♦️♣️",
         subtitle: "mineral levels tracking with daily intake sum",
+        printTitle: "DIET DIARY & MINERAL INTAKE REPORT",
+        printSub: "Daily intake summary for potassium, phosphorus and sodium",
+        patientName: "Name and surname:",
+        patientNamePh: "e.g. John Doe",
+        patientYear: "Year of birth:",
+        patientYearPh: "e.g. 1965",
+        reportDate: "Date:",
         unitNote: "⚠️ Mineral values are expressed in milligrams (mg) per 100 grams of cleaned, raw food.",
         dailyNote: "ℹ️ Recommended daily intake: Potassium 1200-1500mg | Phosphorus 800-1000mg | Sodium max 1500-2000mg",
         step1Title: "🔍 Step 1: Type or select food (A-Z sorted):",
@@ -608,6 +777,13 @@
       es: {
         title: "♠️♥️Diario de Alimentación♦️♣️",
         subtitle: "seguimiento de minerales con suma de ingesta diaria",
+        printTitle: "DIARIO DE ALIMENTACIÓN Y MINERALES",
+        printSub: "Informe diario de potasio, fósforo y sodio",
+        patientName: "Nombre y apellido:",
+        patientNamePh: "p. ej. Juan Pérez",
+        patientYear: "Año de nacimiento:",
+        patientYearPh: "p. ej. 1965",
+        reportDate: "Fecha:",
         unitNote: "⚠️ Los valores de minerales se expresan en miligramos (mg) por cada 100 gramos de alimento limpio y crudo.",
         dailyNote: "ℹ️ Ingesta diaria recomendada: Potasio 1200-1500mg | Fósforo 800-1000mg | Sodio máx 1500-2000mg",
         step1Title: "🔍 Paso 1: Escriba o elija un alimento (Ordenado A-Z):",
@@ -637,6 +813,13 @@
       de: {
         title: "♠️♥️Ernährungstagebuch♦️♣️",
         subtitle: "Überwachung des Mineralstoffgehalts mit täglicher Gesamtaufnahme",
+        printTitle: "ERNÄHRUNGSTAGEBUCH & MINERALSTOFFE",
+        printSub: "Tagesbericht für Kalium, Phosphor und Natrium",
+        patientName: "Name und Vorname:",
+        patientNamePh: "z. B. Max Mustermann",
+        patientYear: "Geburtsjahr:",
+        patientYearPh: "z. B. 1965",
+        reportDate: "Datum:",
         unitNote: "⚠️ Die Mineralstoffwerte sind in Milligramm (mg) pro 100 Gramm gereinigter, roher Lebensmittel angegeben.",
         dailyNote: "ℹ️ Empfohlene tägliche Aufnahme: Kalium 1200-1500mg | Phosphor 800-1000mg | Natrium max 1500-2000mg",
         step1Title: "🔍 Schritt 1: Lebensmittel eingeben oder wählen (A-Z sortiert):",
@@ -673,6 +856,14 @@
     let currentLang = "sr";
 
     const el = (id) => document.getElementById(id);
+
+    // AUTOMATSKI UPIŠI DANAŠNJI DATUM ZA IZVEŠTAJ
+    function updateReportDate() {
+      const dateEl = el("reportDateVal");
+      if (!dateEl) return;
+      const now = new Date();
+      dateEl.textContent = now.toLocaleDateString(currentLang === "sr" ? "sr-RS" : currentLang);
+    }
 
     function toNum(v) {
       if (typeof v === "number") return Number.isFinite(v) ? v : 0;
@@ -823,6 +1014,7 @@
       updateFoodPreview();
     }
 
+    // ISCRTAVANJE DNEVNIKA I DNEVNOG ZBIRA
     function renderDiary() {
       const t = I18N[currentLang] || I18N.sr;
       const tbody = el("diaryBody");
@@ -897,74 +1089,78 @@
       el("cardK").classList.toggle("over", sumK > LIMITS.k);
       el("cardP").classList.toggle("over", sumP > LIMITS.p);
       el("cardNa").classList.toggle("over", sumNa > LIMITS.na);
-renderGauges(sumK, sumP, sumNa);
+
+      renderGauges(sumK, sumP, sumNa);
 
       el("undoBtn").disabled = diary.length === 0;
       el("clearBtn").disabled = diary.length === 0;
     }
-function createArcPath(cx, cy, r, startAngleDeg, endAngleDeg) {
-  const toRad = (deg) => (deg * Math.PI) / 180;
-  const x1 = cx + r * Math.cos(toRad(startAngleDeg));
-  const y1 = cy - r * Math.sin(toRad(startAngleDeg));
-  const x2 = cx + r * Math.cos(toRad(endAngleDeg));
-  const y2 = cy - r * Math.sin(toRad(endAngleDeg));
-  const largeArc = Math.abs(endAngleDeg - startAngleDeg) > 180 ? 1 : 0;
-  const sweep = endAngleDeg < startAngleDeg ? 1 : 0;
-  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} ${sweep} ${x2.toFixed(2)} ${y2.toFixed(2)}`;
-}
 
-function renderSingleGauge(label, value, defaultMax, limitVal) {
-  const safeVal = Math.max(0, Number(value) || 0);
-  const maxVal = Math.max(defaultMax, safeVal * 1.2);
-  const ratio = Math.min(1, safeVal / maxVal);
-  const isOver = safeVal > limitVal;
-  const barColor = isOver ? "#FF4B4B" : "#2ECC71";
+    // SVG KRUŽNI NIVELATORI
+    function createArcPath(cx, cy, r, startAngleDeg, endAngleDeg) {
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const x1 = cx + r * Math.cos(toRad(startAngleDeg));
+      const y1 = cy - r * Math.sin(toRad(startAngleDeg));
+      const x2 = cx + r * Math.cos(toRad(endAngleDeg));
+      const y2 = cy - r * Math.sin(toRad(endAngleDeg));
+      const largeArc = Math.abs(endAngleDeg - startAngleDeg) > 180 ? 1 : 0;
+      const sweep = endAngleDeg < startAngleDeg ? 1 : 0;
+      return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} ${sweep} ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+    }
 
-  const startAngle = 180;
-  const endAngle = 180 - ratio * 180;
-  const thresholdAngle = 180 - Math.min(1, limitVal / maxVal) * 180;
+    function renderSingleGauge(label, value, defaultMax, limitVal) {
+      const safeVal = Math.max(0, Number(value) || 0);
+      const maxVal = Math.max(defaultMax, safeVal * 1.2);
+      const ratio = Math.min(1, safeVal / maxVal);
+      const isOver = safeVal > limitVal;
+      const barColor = isOver ? "#FF4B4B" : "#2ECC71";
 
-  const cx = 70, cy = 62, r = 46;
-  const bgPath = createArcPath(cx, cy, r, 180, 0);
-  const valPath = ratio > 0 ? createArcPath(cx, cy, r, startAngle, endAngle) : "";
+      const startAngle = 180;
+      const endAngle = 180 - ratio * 180;
+      const thresholdAngle = 180 - Math.min(1, limitVal / maxVal) * 180;
 
-  const toRad = (deg) => (deg * Math.PI) / 180;
-  const tInner = r - 7;
-  const tOuter = r + 7;
-  const tx1 = cx + tInner * Math.cos(toRad(thresholdAngle));
-  const ty1 = cy - tInner * Math.sin(toRad(thresholdAngle));
-  const tx2 = cx + tOuter * Math.cos(toRad(thresholdAngle));
-  const ty2 = cy - tOuter * Math.sin(toRad(thresholdAngle));
+      const cx = 70, cy = 62, r = 46;
+      const bgPath = createArcPath(cx, cy, r, 180, 0);
+      const valPath = ratio > 0 ? createArcPath(cx, cy, r, startAngle, endAngle) : "";
 
-  const formattedVal = Number.isInteger(safeVal) ? safeVal : safeVal.toFixed(1);
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const tInner = r - 7;
+      const tOuter = r + 7;
+      const tx1 = cx + tInner * Math.cos(toRad(thresholdAngle));
+      const ty1 = cy - tInner * Math.sin(toRad(thresholdAngle));
+      const tx2 = cx + tOuter * Math.cos(toRad(thresholdAngle));
+      const ty2 = cy - tOuter * Math.sin(toRad(thresholdAngle));
 
-  return `
-    <div style="background:#1e2430; border-radius:8px; padding:10px 6px; text-align:center;">
-      <div style="font-size:13px; font-weight:700; color:#ffffff; margin-bottom:2px;">${label}</div>
-      <svg viewBox="0 0 140 82" width="100%" style="max-height:92px; display:block; margin:0 auto;">
-        <path d="${bgPath}" fill="none" stroke="#2c3545" stroke-width="10" stroke-linecap="round" />
-        ${valPath ? `<path d="${valPath}" fill="none" stroke="${barColor}" stroke-width="10" stroke-linecap="round" />` : ""}
-        <line x1="${tx1.toFixed(1)}" y1="${ty1.toFixed(1)}" x2="${tx2.toFixed(1)}" y2="${ty2.toFixed(1)}" stroke="#FF4B4B" stroke-width="3" stroke-linecap="round" />
-        <text x="22" y="76" fill="#9aa5b1" font-size="9" text-anchor="middle">0</text>
-        <text x="118" y="76" fill="#9aa5b1" font-size="9" text-anchor="middle">${Math.round(maxVal)}</text>
-        <text x="${cx}" y="58" fill="${barColor}" font-size="13" font-weight="800" text-anchor="middle">${formattedVal} mg</text>
-      </svg>
-    </div>
-  `;
-}
+      const formattedVal = Number.isInteger(safeVal) ? safeVal : safeVal.toFixed(1);
 
-function renderGauges(ukK, ukF, ukN) {
-  const container = document.getElementById("gaugesRow");
-  if (!container) return;
-  const kLbl = el("kLabel") ? el("kLabel").textContent : "Kalijum (mg)";
-  const fLbl = el("pLabel") ? el("pLabel").textContent : "Fosfor (mg)";
-  const nLbl = el("naLabel") ? el("naLabel").textContent : "Natrijum (mg)";
-  container.innerHTML =
-    renderSingleGauge(kLbl, ukK, 2000, LIMITS.k) +
-    renderSingleGauge(fLbl, ukF, 1300, LIMITS.p) +
-    renderSingleGauge(nLbl, ukN, 2500, LIMITS.na);
-}
+      return `
+        <div style="background:#1e2430; border-radius:8px; padding:10px 6px; text-align:center;">
+          <div style="font-size:13px; font-weight:700; color:#ffffff; margin-bottom:2px;">${label}</div>
+          <svg viewBox="0 0 140 82" width="100%" style="max-height:92px; display:block; margin:0 auto;">
+            <path d="${bgPath}" fill="none" stroke="#2c3545" stroke-width="10" stroke-linecap="round" />
+            ${valPath ? `<path d="${valPath}" fill="none" stroke="${barColor}" stroke-width="10" stroke-linecap="round" />` : ""}
+            <line x1="${tx1.toFixed(1)}" y1="${ty1.toFixed(1)}" x2="${tx2.toFixed(1)}" y2="${ty2.toFixed(1)}" stroke="#FF4B4B" stroke-width="3" stroke-linecap="round" />
+            <text x="22" y="76" fill="#9aa5b1" font-size="9" text-anchor="middle">0</text>
+            <text x="118" y="76" fill="#9aa5b1" font-size="9" text-anchor="middle">${Math.round(maxVal)}</text>
+            <text x="${cx}" y="58" fill="${barColor}" font-size="13" font-weight="800" text-anchor="middle">${formattedVal} mg</text>
+          </svg>
+        </div>
+      `;
+    }
 
+    function renderGauges(ukK, ukF, ukN) {
+      const container = document.getElementById("gaugesRow");
+      if (!container) return;
+      const kLbl = el("kLabel") ? el("kLabel").textContent : "Kalijum (mg)";
+      const fLbl = el("pLabel") ? el("pLabel").textContent : "Fosfor (mg)";
+      const nLbl = el("naLabel") ? el("naLabel").textContent : "Natrijum (mg)";
+      container.innerHTML =
+        renderSingleGauge(kLbl, ukK, 2000, LIMITS.k) +
+        renderSingleGauge(fLbl, ukF, 1300, LIMITS.p) +
+        renderSingleGauge(nLbl, ukN, 2500, LIMITS.na);
+    }
+
+    // PROMENA JEZIKA NA CELOJ STRANICI
     function setLanguage(lang) {
       currentLang = I18N[lang] ? lang : "sr";
       const t = I18N[currentLang];
@@ -978,6 +1174,13 @@ function renderGauges(ukK, ukF, ukN) {
 
       el("appTitle").textContent = t.title;
       el("appSubtitle").textContent = t.subtitle;
+      el("printHeaderTitle").textContent = t.printTitle;
+      el("printHeaderSub").textContent = t.printSub;
+      el("lblPatientName").textContent = t.patientName;
+      el("patientName").placeholder = t.patientNamePh;
+      el("lblPatientYear").textContent = t.patientYear;
+      el("patientYear").placeholder = t.patientYearPh;
+      el("lblReportDate").textContent = t.reportDate;
       el("unitNote").textContent = t.unitNote;
       el("dailyNote").textContent = t.dailyNote;
       el("step1Title").textContent = t.step1Title;
@@ -999,6 +1202,8 @@ function renderGauges(ukK, ukF, ukN) {
       el("clearBtn").textContent = t.clearBtn;
       el("printBtn").textContent = t.printBtn;
 
+      updateReportDate();
+
       if (foods.length > 0) {
         if (selectedFood && !isFilteringTypedText) {
           el("foodComboInput").value = getFoodName(selectedFood, currentLang);
@@ -1011,6 +1216,7 @@ function renderGauges(ukK, ukF, ukN) {
       renderDiary();
     }
 
+    // UČITAVANJE BAZE NAMIRNICA (food.json)
     async function loadFoods() {
       const t = I18N[currentLang] || I18N.sr;
       el("addBtn").disabled = true;
@@ -1058,6 +1264,7 @@ function renderGauges(ukK, ukF, ukN) {
       }
     }
 
+    // DOGAĐAJI (LISTENERS)
     el("langSelect").addEventListener("change", (e) => {
       setLanguage(e.target.value);
     });
@@ -1124,9 +1331,11 @@ function renderGauges(ukK, ukF, ukN) {
     });
 
     el("printBtn").addEventListener("click", () => {
+      updateReportDate();
       window.print();
     });
 
+    // POKRETANJE APLIKACIJE
     setLanguage("sr");
     loadFoods();
   </script>
