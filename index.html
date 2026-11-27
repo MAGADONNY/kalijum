@@ -281,7 +281,7 @@
       cursor: pointer;
     }
 
-    /* PODACI O PACIJENTU ZA LEKARA I PDF */
+    /* PODACI O PACIJENTU ZA LEKARA I PDF (ODMAH IZNAD DUGMIĆA) */
     .patient-bar {
       display: grid;
       grid-template-columns: 1.5fr 1fr auto;
@@ -291,7 +291,8 @@
       border: 1px solid var(--border);
       padding: 12px;
       border-radius: 8px;
-      margin-bottom: 14px;
+      margin-top: 16px;
+      margin-bottom: 12px;
     }
 
     .patient-field {
@@ -420,7 +421,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 10px;
     }
 
     .actions-row {
@@ -439,11 +440,47 @@
       margin-top: 8px;
     }
 
+    /* LEGENDA GRANIČNIH VREDNOSTI I AI NAPOMENA */
+    .legend-box {
+      margin-top: 18px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .legend-title {
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    .legend-lines p {
+      margin: 3px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+    }
+
+    .ai-disclaimer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
     /* FUTER */
     .footer-box {
       text-align: center;
       line-height: 1.4;
-      margin-top: 24px;
+      margin-top: 20px;
     }
 
     .footer-box p {
@@ -465,12 +502,25 @@
       font-size: 0.78rem;
     }
 
-    /* PODEŠAVANJA ZA PDF I ŠTAMPANJE */
+    /* PODEŠAVANJA ZA PDF I ŠTAMPANJE (A4) */
+    @page {
+      size: A4 portrait;
+      margin: 10mm 12mm 16mm 12mm;
+    }
+
     @media print {
       body {
         background: #ffffff !important;
         color: #111827 !important;
-        padding-bottom: 0 !important;
+        padding-bottom: 24mm !important;
+      }
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .divider {
+        margin: 10px 0 !important;
       }
       .no-print,
       .hero {
@@ -480,21 +530,21 @@
         display: block !important;
         background: #15803d !important;
         color: #ffffff !important;
-        padding: 12px 16px;
+        padding: 10px 14px;
         border-radius: 6px;
-        margin-bottom: 14px;
+        margin-bottom: 10px;
         text-align: center;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
       .print-header h2 {
         margin: 0;
-        font-size: 1.25rem;
+        font-size: 1.2rem;
         letter-spacing: 0.5px;
       }
       .print-header p {
-        margin: 3px 0 0;
-        font-size: 0.88rem;
+        margin: 2px 0 0;
+        font-size: 0.84rem;
         opacity: 0.95;
       }
       .patient-bar {
@@ -502,28 +552,44 @@
         color: #0f172a !important;
         border: 1px solid #cbd5e1 !important;
         grid-template-columns: 1.5fr 1fr auto !important;
+        padding: 8px 10px !important;
+        margin-top: 10px !important;
+        margin-bottom: 10px !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
       .patient-field label,
       .patient-date {
         color: #0f172a !important;
+        font-size: 0.8rem !important;
       }
       .patient-field input {
         background: transparent !important;
         color: #0f172a !important;
         border: none !important;
-        padding: 2px 0 !important;
+        padding: 1px 0 !important;
+        font-size: 0.92rem !important;
         font-weight: 800 !important;
       }
-      .table-wrap,
+      .totals-heading {
+        margin: 10px 0 8px !important;
+        font-size: 1rem !important;
+      }
+      .totals-grid {
+        gap: 8px !important;
+        margin-bottom: 10px !important;
+      }
       .total-item,
       #gaugesRow > div {
         background: #ffffff !important;
         color: #0f172a !important;
         border: 1px solid #cbd5e1 !important;
+        padding: 8px !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
+      }
+      .total-val {
+        font-size: 1.15rem !important;
       }
       #gaugesRow > div > div:first-child {
         color: #0f172a !important;
@@ -531,6 +597,15 @@
       #gaugesRow svg text {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
+      }
+      .table-wrap {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      th, td {
+        padding: 6px 8px !important;
+        font-size: 0.85rem !important;
       }
       th {
         background: #f1f5f9 !important;
@@ -540,7 +615,56 @@
       }
       .total-val, .val-ok { color: #15803d !important; }
       .total-item.over .total-val, .val-high { color: #b91c1c !important; }
-      .footer-title { color: #0f172a !important; }
+
+      .legend-box {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 8px 10px !important;
+        margin-top: 10px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .legend-title {
+        color: #0f172a !important;
+        font-size: 0.82rem !important;
+        margin-bottom: 4px !important;
+      }
+      .legend-lines p {
+        color: #1e293b !important;
+        font-size: 0.72rem !important;
+        margin: 2px 0 !important;
+      }
+      .ai-disclaimer {
+        color: #334155 !important;
+        border-top-color: #cbd5e1 !important;
+        font-size: 0.76rem !important;
+        margin-top: 6px !important;
+        padding-top: 6px !important;
+      }
+
+      /* FUTER NA SAMOM DNU A4 STRANICE */
+      .footer-box {
+        position: fixed !important;
+        bottom: 4mm !important;
+        left: 12mm !important;
+        right: 12mm !important;
+        margin: 0 !important;
+        padding-top: 4px !important;
+        border-top: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        line-height: 1.25 !important;
+      }
+      .footer-title {
+        color: #0f172a !important;
+        font-size: 0.8rem !important;
+      }
+      .footer-contact {
+        font-size: 0.76rem !important;
+      }
+      .footer-powered {
+        font-size: 0.68rem !important;
+      }
     }
   </style>
 </head>
@@ -619,26 +743,10 @@
       <button id="addBtn" class="action-btn btn-green" type="button">➕ Dodaj obrok u moj dnevnik</button>
     </section>
 
-    <!-- DNEVNIK, PODACI O PACIJENTU, ZBIR I NIVELATORI -->
+    <!-- DNEVNIK, ZBIR, NIVELATORI, PODACI ZA PDF I DUGMAD -->
     <section id="diarySection">
       <hr class="divider" />
       <h2 class="step-title" id="tableTitle">📋 Vaš današnji dnevnik ishrane i uneti obroci</h2>
-
-      <!-- PODACI O PACIJENTU ZA DOKTORA I PDF -->
-      <div id="patientPrintBar" class="patient-bar">
-        <div class="patient-field">
-          <label for="patientName" id="lblPatientName">Ime i prezime:</label>
-          <input type="text" id="patientName" placeholder="npr. Petar Petrović" autocomplete="name" />
-        </div>
-        <div class="patient-field">
-          <label for="patientYear" id="lblPatientYear">Godina rođenja:</label>
-          <input type="number" id="patientYear" placeholder="npr. 1965" min="1900" max="2026" />
-        </div>
-        <div class="patient-date">
-          <span id="lblReportDate">Datum:</span>
-          <strong id="reportDateVal"></strong>
-        </div>
-      </div>
 
       <div class="table-wrap">
         <table>
@@ -676,6 +784,22 @@
       <!-- KRUŽNI SVG NIVELATORI -->
       <div id="gaugesRow" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:14px;"></div>
 
+      <!-- POLJA ZA IME I GODIŠTE PACIJENTA ODMAH IZNAD PDF DUGMETA -->
+      <div id="patientPrintBar" class="patient-bar">
+        <div class="patient-field">
+          <label for="patientName" id="lblPatientName">Ime i prezime:</label>
+          <input type="text" id="patientName" placeholder="npr. Petar Petrović" autocomplete="name" />
+        </div>
+        <div class="patient-field">
+          <label for="patientYear" id="lblPatientYear">Godina rođenja:</label>
+          <input type="number" id="patientYear" placeholder="npr. 1965" min="1900" max="2026" />
+        </div>
+        <div class="patient-date">
+          <span id="lblReportDate">Datum:</span>
+          <strong id="reportDateVal"></strong>
+        </div>
+      </div>
+
       <div class="actions-stack no-print">
         <button id="undoBtn" class="action-btn btn-secondary" type="button">↩️ Obriši poslednji</button>
         <div class="actions-row">
@@ -683,11 +807,24 @@
           <button id="clearBtn" class="action-btn btn-secondary" type="button">🗑️ Isprazni kompletan dnevnik</button>
         </div>
       </div>
+
+      <!-- LEGENDA GRANIČNIH VREDNOSTI I NAPOMENA -->
+      <div class="legend-box" id="legendBox">
+        <div class="legend-title" id="legendTitle">LEGENDA - GRANICNE VREDNOSTI (24h):</div>
+        <div class="legend-lines" id="legendLines">
+          <p>* KALIJUM:  Zelena boja = do 1500.00 mg  |  Crvena boja ! = preko 1500.00 mg</p>
+          <p>* FOSFOR:   Zelena boja = do 1000.00 mg  |  Crvena boja ! = preko 1000.00 mg</p>
+          <p>* NATRIJUM: Zelena boja = do 2000.00 mg  |  Crvena boja ! = preko 2000.00 mg (oko 5g soli)</p>
+        </div>
+        <div class="ai-disclaimer" id="aiDisclaimer">
+          Izvestaj generisan putem AI je informativnog karaktera i ne predstavlja medicinski savet.
+        </div>
+      </div>
     </section>
 
-    <hr class="divider" />
+    <hr class="divider no-print" />
 
-    <!-- FUTER -->
+    <!-- FUTER (NA DNU A4 STRANICE PRI ŠTAMPANJU) -->
     <footer class="footer-box">
       <p class="footer-title">♣️♦️♥️♠️ MAGICOMP &amp; AI Gemini</p>
       <p class="footer-contact">magy@usa.com &nbsp;&nbsp;|&nbsp;&nbsp; Tel.+38163310850</p>
@@ -730,6 +867,13 @@
         undoBtn: "↩️ Obriši poslednji",
         clearBtn: "🗑️ Isprazni kompletan dnevnik",
         printBtn: "📄 Preuzmi / Štampaj PDF izveštaj",
+        legendTitle: "LEGENDA - GRANICNE VREDNOSTI (24h):",
+        legendLines: [
+          "* KALIJUM:  Zelena boja = do 1500.00 mg  |  Crvena boja ! = preko 1500.00 mg",
+          "* FOSFOR:   Zelena boja = do 1000.00 mg  |  Crvena boja ! = preko 1000.00 mg",
+          "* NATRIJUM: Zelena boja = do 2000.00 mg  |  Crvena boja ! = preko 2000.00 mg (oko 5g soli)"
+        ],
+        aiDisclaimer: "Izvestaj generisan putem AI je informativnog karaktera i ne predstavlja medicinski savet.",
         loading: "Učitavanje baze...",
         loaded: (n) => `Učitano namirnica: ${n}`,
         filtered: (shown, total) => `Pronađeno: ${shown} od ${total}`,
@@ -766,6 +910,13 @@
         undoBtn: "↩️ Remove last item",
         clearBtn: "🗑️ Clear complete diary",
         printBtn: "📄 Download / Print PDF report",
+        legendTitle: "LEGEND - 24h THRESHOLD VALUES:",
+        legendLines: [
+          "* POTASSIUM: Green = up to 1500.00 mg  |  Red ! = over 1500.00 mg",
+          "* PHOSPHORUS: Green = up to 1000.00 mg  |  Red ! = over 1000.00 mg",
+          "* SODIUM: Green = up to 2000.00 mg  |  Red ! = over 2000.00 mg (approx. 5g salt)"
+        ],
+        aiDisclaimer: "This AI-generated report is for informational purposes only and does not constitute medical advice.",
         loading: "Loading database...",
         loaded: (n) => `Foods loaded: ${n}`,
         filtered: (shown, total) => `Matches: ${shown} of ${total}`,
@@ -802,6 +953,13 @@
         undoBtn: "↩️ Quitar último",
         clearBtn: "🗑️ Vaciar diario completo",
         printBtn: "📄 Descargar / Imprimir informe PDF",
+        legendTitle: "LEYENDA - VALORES LÍMITE (24h):",
+        legendLines: [
+          "* POTASIO: Verde = hasta 1500.00 mg  |  Rojo ! = más de 1500.00 mg",
+          "* FÓSFORO: Verde = hasta 1000.00 mg  |  Rojo ! = más de 1000.00 mg",
+          "* SODIO: Verde = hasta 2000.00 mg  |  Rojo ! = más de 2000.00 mg (aprox. 5g de sal)"
+        ],
+        aiDisclaimer: "Este informe generado por IA tiene fines informativos y no constituye consejo médico.",
         loading: "Cargando base de datos...",
         loaded: (n) => `Alimentos cargados: ${n}`,
         filtered: (shown, total) => `Coincidencias: ${shown} de ${total}`,
@@ -838,6 +996,13 @@
         undoBtn: "↩️ Letzten entfernen",
         clearBtn: "🗑️ Tagebuch leeren",
         printBtn: "📄 PDF-Bericht herunterladen / drucken",
+        legendTitle: "LEGENDE - GRENZWERTE (24h):",
+        legendLines: [
+          "* KALIUM: Grün = bis 1500.00 mg  |  Rot ! = über 1500.00 mg",
+          "* PHOSPHOR: Grün = bis 1000.00 mg  |  Rot ! = über 1000.00 mg",
+          "* NATRIUM: Grün = bis 2000.00 mg  |  Rot ! = über 2000.00 mg (ca. 5g Salz)"
+        ],
+        aiDisclaimer: "Dieser KI-generierte Bericht dient nur zu Informationszwecken und stellt keine medizinische Beratung dar.",
         loading: "Datenbank wird geladen...",
         loaded: (n) => `Lebensmittel geladen: ${n}`,
         filtered: (shown, total) => `Treffer: ${shown} von ${total}`,
@@ -1047,297 +1212,4 @@
           const tr = document.createElement("tr");
 
           const tdName = document.createElement("td");
-          tdName.textContent = getFoodName(entry.food, currentLang);
-
-          const tdGrams = document.createElement("td");
-          tdGrams.className = "num";
-          tdGrams.textContent = format2(entry.grams);
-
-          const tdK = document.createElement("td");
-          tdK.className = "num";
-          tdK.textContent = format2(kVal);
-
-          const tdP = document.createElement("td");
-          tdP.className = "num";
-          tdP.textContent = format2(pVal);
-
-          const tdNa = document.createElement("td");
-          tdNa.className = "num";
-          tdNa.textContent = format2(naVal);
-
-          const tdAct = document.createElement("td");
-          tdAct.className = "num no-print";
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn-danger";
-          delBtn.textContent = t.removeBtn;
-          delBtn.addEventListener("click", () => {
-            diary.splice(i, 1);
-            renderDiary();
-          });
-          tdAct.appendChild(delBtn);
-
-          tr.append(tdName, tdGrams, tdK, tdP, tdNa, tdAct);
-          tbody.appendChild(tr);
-        });
-      }
-
-      el("totalK").textContent = `${format2(sumK)} mg`;
-      el("totalP").textContent = `${format2(sumP)} mg`;
-      el("totalNa").textContent = `${format2(sumNa)} mg`;
-
-      el("cardK").classList.toggle("over", sumK > LIMITS.k);
-      el("cardP").classList.toggle("over", sumP > LIMITS.p);
-      el("cardNa").classList.toggle("over", sumNa > LIMITS.na);
-
-      renderGauges(sumK, sumP, sumNa);
-
-      el("undoBtn").disabled = diary.length === 0;
-      el("clearBtn").disabled = diary.length === 0;
-    }
-
-    // SVG KRUŽNI NIVELATORI
-    function createArcPath(cx, cy, r, startAngleDeg, endAngleDeg) {
-      const toRad = (deg) => (deg * Math.PI) / 180;
-      const x1 = cx + r * Math.cos(toRad(startAngleDeg));
-      const y1 = cy - r * Math.sin(toRad(startAngleDeg));
-      const x2 = cx + r * Math.cos(toRad(endAngleDeg));
-      const y2 = cy - r * Math.sin(toRad(endAngleDeg));
-      const largeArc = Math.abs(endAngleDeg - startAngleDeg) > 180 ? 1 : 0;
-      const sweep = endAngleDeg < startAngleDeg ? 1 : 0;
-      return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} ${sweep} ${x2.toFixed(2)} ${y2.toFixed(2)}`;
-    }
-
-    function renderSingleGauge(label, value, defaultMax, limitVal) {
-      const safeVal = Math.max(0, Number(value) || 0);
-      const maxVal = Math.max(defaultMax, safeVal * 1.2);
-      const ratio = Math.min(1, safeVal / maxVal);
-      const isOver = safeVal > limitVal;
-      const barColor = isOver ? "#FF4B4B" : "#2ECC71";
-
-      const startAngle = 180;
-      const endAngle = 180 - ratio * 180;
-      const thresholdAngle = 180 - Math.min(1, limitVal / maxVal) * 180;
-
-      const cx = 70, cy = 62, r = 46;
-      const bgPath = createArcPath(cx, cy, r, 180, 0);
-      const valPath = ratio > 0 ? createArcPath(cx, cy, r, startAngle, endAngle) : "";
-
-      const toRad = (deg) => (deg * Math.PI) / 180;
-      const tInner = r - 7;
-      const tOuter = r + 7;
-      const tx1 = cx + tInner * Math.cos(toRad(thresholdAngle));
-      const ty1 = cy - tInner * Math.sin(toRad(thresholdAngle));
-      const tx2 = cx + tOuter * Math.cos(toRad(thresholdAngle));
-      const ty2 = cy - tOuter * Math.sin(toRad(thresholdAngle));
-
-      const formattedVal = Number.isInteger(safeVal) ? safeVal : safeVal.toFixed(1);
-
-      return `
-        <div style="background:#1e2430; border-radius:8px; padding:10px 6px; text-align:center;">
-          <div style="font-size:13px; font-weight:700; color:#ffffff; margin-bottom:2px;">${label}</div>
-          <svg viewBox="0 0 140 82" width="100%" style="max-height:92px; display:block; margin:0 auto;">
-            <path d="${bgPath}" fill="none" stroke="#2c3545" stroke-width="10" stroke-linecap="round" />
-            ${valPath ? `<path d="${valPath}" fill="none" stroke="${barColor}" stroke-width="10" stroke-linecap="round" />` : ""}
-            <line x1="${tx1.toFixed(1)}" y1="${ty1.toFixed(1)}" x2="${tx2.toFixed(1)}" y2="${ty2.toFixed(1)}" stroke="#FF4B4B" stroke-width="3" stroke-linecap="round" />
-            <text x="22" y="76" fill="#9aa5b1" font-size="9" text-anchor="middle">0</text>
-            <text x="118" y="76" fill="#9aa5b1" font-size="9" text-anchor="middle">${Math.round(maxVal)}</text>
-            <text x="${cx}" y="58" fill="${barColor}" font-size="13" font-weight="800" text-anchor="middle">${formattedVal} mg</text>
-          </svg>
-        </div>
-      `;
-    }
-
-    function renderGauges(ukK, ukF, ukN) {
-      const container = document.getElementById("gaugesRow");
-      if (!container) return;
-      const kLbl = el("kLabel") ? el("kLabel").textContent : "Kalijum (mg)";
-      const fLbl = el("pLabel") ? el("pLabel").textContent : "Fosfor (mg)";
-      const nLbl = el("naLabel") ? el("naLabel").textContent : "Natrijum (mg)";
-      container.innerHTML =
-        renderSingleGauge(kLbl, ukK, 2000, LIMITS.k) +
-        renderSingleGauge(fLbl, ukF, 1300, LIMITS.p) +
-        renderSingleGauge(nLbl, ukN, 2500, LIMITS.na);
-    }
-
-    // PROMENA JEZIKA NA CELOJ STRANICI
-    function setLanguage(lang) {
-      currentLang = I18N[lang] ? lang : "sr";
-      const t = I18N[currentLang];
-
-      document.documentElement.lang = currentLang;
-      el("langSelect").value = currentLang;
-
-      document.querySelectorAll(".flag-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === currentLang);
-      });
-
-      el("appTitle").textContent = t.title;
-      el("appSubtitle").textContent = t.subtitle;
-      el("printHeaderTitle").textContent = t.printTitle;
-      el("printHeaderSub").textContent = t.printSub;
-      el("lblPatientName").textContent = t.patientName;
-      el("patientName").placeholder = t.patientNamePh;
-      el("lblPatientYear").textContent = t.patientYear;
-      el("patientYear").placeholder = t.patientYearPh;
-      el("lblReportDate").textContent = t.reportDate;
-      el("unitNote").textContent = t.unitNote;
-      el("dailyNote").textContent = t.dailyNote;
-      el("step1Title").textContent = t.step1Title;
-      el("foodComboInput").placeholder = t.comboPlaceholder;
-      el("step2Title").textContent = t.step2Title;
-      el("tableTitle").textContent = t.tableTitle;
-      el("totalsHeading").textContent = t.totalsHeading;
-      el("addBtn").textContent = t.addBtn;
-      el("kLabel").textContent = t.kLabel;
-      el("pLabel").textContent = t.pLabel;
-      el("naLabel").textContent = t.naLabel;
-      el("thK").textContent = t.kLabel;
-      el("thP").textContent = t.pLabel;
-      el("thNa").textContent = t.naLabel;
-      el("thFood").textContent = t.thFood;
-      el("thGrams").textContent = t.thGrams;
-      el("thAction").textContent = t.thAction;
-      el("undoBtn").textContent = t.undoBtn;
-      el("clearBtn").textContent = t.clearBtn;
-      el("printBtn").textContent = t.printBtn;
-
-      updateReportDate();
-
-      if (foods.length > 0) {
-        if (selectedFood && !isFilteringTypedText) {
-          el("foodComboInput").value = getFoodName(selectedFood, currentLang);
-        }
-        renderComboList();
-      } else {
-        el("dbStatus").textContent = t.loading;
-      }
-
-      renderDiary();
-    }
-
-    // UČITAVANJE BAZE NAMIRNICA (food.json)
-    async function loadFoods() {
-      const t = I18N[currentLang] || I18N.sr;
-      el("addBtn").disabled = true;
-      el("dbStatus").textContent = t.loading;
-      showError("");
-
-      const candidates = ["./food.json", "food.json", "./foods.json", "foods.json"];
-      let loadedData = null;
-
-      for (const path of candidates) {
-        try {
-          const res = await fetch(path, { cache: "no-store" });
-          if (!res.ok) continue;
-          const json = await res.json();
-          const rawList = Array.isArray(json)
-            ? json
-            : Array.isArray(json?.foods)
-              ? json.foods
-              : Array.isArray(json?.data)
-                ? json.data
-                : null;
-          if (rawList) {
-            loadedData = rawList.map(normalizeFoodItem).filter(Boolean);
-            break;
-          }
-        } catch (_) {
-          // probaj sledeću putanju
-        }
-      }
-
-      if (!loadedData || loadedData.length === 0) {
-        el("dbStatus").textContent = "";
-        showError(I18N[currentLang].loadError);
-        return;
-      }
-
-      foods = loadedData;
-      isFilteringTypedText = false;
-      selectedFood = null;
-      el("foodComboInput").value = "";
-      renderComboList();
-      if (selectedFood) {
-        el("foodComboInput").value = getFoodName(selectedFood, currentLang);
-        renderComboList();
-      }
-    }
-
-    // DOGAĐAJI (LISTENERS)
-    el("langSelect").addEventListener("change", (e) => {
-      setLanguage(e.target.value);
-    });
-
-    document.querySelectorAll(".flag-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setLanguage(btn.dataset.lang);
-      });
-    });
-
-    el("foodComboInput").addEventListener("input", () => {
-      isFilteringTypedText = true;
-      renderComboList();
-      openComboList();
-    });
-
-    el("foodComboInput").addEventListener("focus", () => {
-      if (foods.length > 0) {
-        renderComboList();
-        openComboList();
-      }
-    });
-
-    el("comboToggleBtn").addEventListener("click", () => {
-      if (foods.length === 0) return;
-      const isOpen = el("comboList").classList.contains("open");
-      if (isOpen) {
-        closeComboList();
-      } else {
-        isFilteringTypedText = false;
-        renderComboList();
-        openComboList();
-        el("foodComboInput").focus();
-      }
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!el("comboWrap").contains(e.target)) {
-        closeComboList();
-        if (selectedFood && !isFilteringTypedText) {
-          el("foodComboInput").value = getFoodName(selectedFood, currentLang);
-        }
-      }
-    });
-
-    el("addBtn").addEventListener("click", () => {
-      const grams = Number(el("gramsInput").value);
-      if (!selectedFood || !Number.isFinite(grams) || grams <= 0) return;
-
-      diary.push({ food: selectedFood, grams });
-      renderDiary();
-    });
-
-    el("undoBtn").addEventListener("click", () => {
-      if (diary.length > 0) {
-        diary.pop();
-        renderDiary();
-      }
-    });
-
-    el("clearBtn").addEventListener("click", () => {
-      diary = [];
-      renderDiary();
-    });
-
-    el("printBtn").addEventListener("click", () => {
-      updateReportDate();
-      window.print();
-    });
-
-    // POKRETANJE APLIKACIJE
-    setLanguage("sr");
-    loadFoods();
-  </script>
-</body>
-</html>
+          tdName.textContent =
