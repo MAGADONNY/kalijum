@@ -281,7 +281,7 @@
       cursor: pointer;
     }
 
-    /* PODACI O PACIJENTU ZA LEKARA I PDF (ODMAH IZNAD DUGMIĆA) */
+    /* PODACI O PACIJENTU ZA LEKARA I PDF (ODMAH IZNAD PDF DUGMETA) */
     .patient-bar {
       display: grid;
       grid-template-columns: 1.5fr 1fr auto;
@@ -440,40 +440,9 @@
       margin-top: 8px;
     }
 
-    /* LEGENDA GRANIČNIH VREDNOSTI I AI NAPOMENA */
+    /* LEGENDA GRANIČNIH VREDNOSTI — SAKRIVENA NA EKRANU, VIDLJIVA SAMO U PDF / ŠTAMPI */
     .legend-box {
-      margin-top: 18px;
-      background: var(--card-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      line-height: 1.45;
-    }
-
-    .legend-title {
-      font-weight: 800;
-      font-size: 0.88rem;
-      letter-spacing: 0.3px;
-      margin-bottom: 6px;
-      color: var(--text);
-      text-decoration: underline;
-    }
-
-    .legend-lines p {
-      margin: 3px 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-    }
-
-    .ai-disclaimer {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-      font-size: 0.82rem;
-      color: var(--muted);
-      text-align: center;
+      display: none;
     }
 
     /* FUTER */
@@ -616,10 +585,13 @@
       .total-val, .val-ok { color: #15803d !important; }
       .total-item.over .total-val, .val-high { color: #b91c1c !important; }
 
+      /* LEGENDA SAMO U PDF / ŠTAMPI */
       .legend-box {
+        display: block !important;
         background: #f8fafc !important;
         color: #0f172a !important;
         border: 1px solid #cbd5e1 !important;
+        border-radius: 6px;
         padding: 8px 10px !important;
         margin-top: 10px !important;
         -webkit-print-color-adjust: exact;
@@ -627,20 +599,24 @@
       }
       .legend-title {
         color: #0f172a !important;
+        font-weight: 800;
         font-size: 0.82rem !important;
         margin-bottom: 4px !important;
+        text-decoration: underline;
       }
       .legend-lines p {
         color: #1e293b !important;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         font-size: 0.72rem !important;
         margin: 2px 0 !important;
       }
       .ai-disclaimer {
         color: #334155 !important;
-        border-top-color: #cbd5e1 !important;
+        border-top: 1px dashed #cbd5e1 !important;
         font-size: 0.76rem !important;
         margin-top: 6px !important;
         padding-top: 6px !important;
+        text-align: center;
       }
 
       /* FUTER NA SAMOM DNU A4 STRANICE */
@@ -784,7 +760,7 @@
       <!-- KRUŽNI SVG NIVELATORI -->
       <div id="gaugesRow" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:14px;"></div>
 
-      <!-- POLJA ZA IME I GODIŠTE PACIJENTA ODMAH IZNAD PDF DUGMETA -->
+      <!-- POLJA ZA IME, GODIŠTE I DATUM ODMAH IZNAD PDF DUGMETA -->
       <div id="patientPrintBar" class="patient-bar">
         <div class="patient-field">
           <label for="patientName" id="lblPatientName">Ime i prezime:</label>
@@ -808,7 +784,7 @@
         </div>
       </div>
 
-      <!-- LEGENDA GRANIČNIH VREDNOSTI I NAPOMENA -->
+      <!-- LEGENDA GRANIČNIH VREDNOSTI — POJAVLJUJE SE SAMO U PDF / ŠTAMPI -->
       <div class="legend-box" id="legendBox">
         <div class="legend-title" id="legendTitle">LEGENDA - GRANICNE VREDNOSTI (24h):</div>
         <div class="legend-lines" id="legendLines">
