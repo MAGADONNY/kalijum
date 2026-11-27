@@ -897,10 +897,73 @@
       el("cardK").classList.toggle("over", sumK > LIMITS.k);
       el("cardP").classList.toggle("over", sumP > LIMITS.p);
       el("cardNa").classList.toggle("over", sumNa > LIMITS.na);
+renderGauges(sumK, sumP, sumNa);
 
       el("undoBtn").disabled = diary.length === 0;
       el("clearBtn").disabled = diary.length === 0;
     }
+function createArcPath(cx, cy, r, startAngleDeg, endAngleDeg) {
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const x1 = cx + r * Math.cos(toRad(startAngleDeg));
+  const y1 = cy - r * Math.sin(toRad(startAngleDeg));
+  const x2 = cx + r * Math.cos(toRad(endAngleDeg));
+  const y2 = cy - r * Math.sin(toRad(endAngleDeg));
+  const largeArc = Math.abs(endAngleDeg - startAngleDeg) > 180 ? 1 : 0;
+  const sweep = endAngleDeg < startAngleDeg ? 1 : 0;
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} ${sweep} ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+
+function renderSingleGauge(label, value, defaultMax, limitVal) {
+  const safeVal = Math.max(0, Number(value) || 0);
+  const maxVal = Math.max(defaultMax, safeVal * 1.2);
+  const ratio = Math.min(1, safeVal / maxVal);
+  const isOver = safeVal > limitVal;
+  const barColor = isOver ? "#FF4B4B" : "#2ECC71";
+
+  const startAngle = 180;
+  const endAngle = 180 - ratio * 180;
+  const thresholdAngle = 180 - Math.min(1, limitVal / maxVal) * 180;
+
+  const cx = 70, cy = 62, r = 46;
+  const bgPath = createArcPath(cx, cy, r, 180, 0);
+  const valPath = ratio > 0 ? createArcPath(cx, cy, r, startAngle, endAngle) : "";
+
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const tInner = r - 7;
+  const tOuter = r + 7;
+  const tx1 = cx + tInner * Math.cos(toRad(thresholdAngle));
+  const ty1 = cy - tInner * Math.sin(toRad(thresholdAngle));
+  const tx2 = cx + tOuter * Math.cos(toRad(thresholdAngle));
+  const ty2 = cy - tOuter * Math.sin(toRad(thresholdAngle));
+
+  const formattedVal = Number.isInteger(safeVal) ? safeVal : safeVal.toFixed(1);
+
+  return `
+    <div style="background:#1e2430; border-radius:8px; padding:10px 6px; text-align:center;">
+      <div style="font-size:13px; font-weight:700; color:#ffffff; margin-bottom:2px;">${label}</div>
+      <svg viewBox="0 0 140 82" width="100%" style="max-height:92px; display:block; margin:0 auto;">
+        <path d="${bgPath}" fill="none" stroke="#2c3545" stroke-width="10" stroke-linecap="round" />
+        ${valPath ? `<path d="${valPath}" fill="none" stroke="${barColor}" stroke-width="10" stroke-linecap="round" />` : ""}
+        <line x1="${tx1.toFixed(1)}" y1="${ty1.toFixed(1)}" x2="${tx2.toFixed(1)}" y2="${ty2.toFixed(1)}" stroke="#FF4B4B" stroke-width="3" stroke-linecap="round" />
+        <text x="22" y="76" fill="#9aa5b1" font-size="9" text-anchor="middle">0</text>
+        <text x="118" y="76" fill="#9aa5b1" font-size="9" text-anchor="middle">${Math.round(maxVal)}</text>
+        <text x="${cx}" y="58" fill="${barColor}" font-size="13" font-weight="800" text-anchor="middle">${formattedVal} mg</text>
+      </svg>
+    </div>
+  `;
+}
+
+function renderGauges(ukK, ukF, ukN) {
+  const container = document.getElementById("gaugesRow");
+  if (!container) return;
+  const kLbl = el("kLabel") ? el("kLabel").textContent : "Kalijum (mg)";
+  const fLbl = el("pLabel") ? el("pLabel").textContent : "Fosfor (mg)";
+  const nLbl = el("naLabel") ? el("naLabel").textContent : "Natrijum (mg)";
+  container.innerHTML =
+    renderSingleGauge(kLbl, ukK, 2000, LIMITS.k) +
+    renderSingleGauge(fLbl, ukF, 1300, LIMITS.p) +
+    renderSingleGauge(nLbl, ukN, 2500, LIMITS.na);
+}
 
     function setLanguage(lang) {
       currentLang = I18N[lang] ? lang : "sr";
