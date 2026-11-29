@@ -501,18 +501,25 @@
       }
 
       .print-header {
-        display: block !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 12px !important;
         width: 100% !important;
         background: #15803d !important;
         color: #ffffff !important;
-        padding: 8px 10px;
-        border-radius: 6px;
-        margin-bottom: 8px;
-        text-align: center;
-        break-inside: avoid;
-        page-break-inside: avoid;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        padding: 8px 12px !important;
+        border-radius: 6px !important;
+        margin-bottom: 8px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .print-header-text {
+        flex: 1 1 auto !important;
+        text-align: center !important;
       }
 
       .print-header h2 {
@@ -525,6 +532,23 @@
         margin: 2px 0 0;
         font-size: 0.76rem;
         opacity: 0.95;
+      }
+
+      .print-qr-box {
+        flex: 0 0 auto !important;
+        background: #ffffff !important;
+        padding: 3px !important;
+        border-radius: 4px !important;
+        line-height: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .print-qr-box img {
+        display: block !important;
+        width: 56px !important;
+        height: 56px !important;
+        object-fit: contain !important;
       }
 
       .print-patient-bar {
@@ -777,8 +801,13 @@
 
     <!-- ZAGLAVLJE SAMO ZA PDF / ŠTAMPU -->
     <div class="print-header" id="printHeader">
-      <h2 id="printHeaderTitle">DNEVNIK ISHRANE I UNOSA MINERALA</h2>
-      <p id="printHeaderSub">Izveštaj dnevnog unosa kalijuma, fosfora i natrijuma</p>
+      <div class="print-header-text">
+        <h2 id="printHeaderTitle">DNEVNIK ISHRANE I UNOSA MINERALA</h2>
+        <p id="printHeaderSub">Izveštaj dnevnog unosa kalijuma, fosfora i natrijuma</p>
+      </div>
+      <div class="print-qr-box">
+        <img src="./qr.jpg" alt="QR kod" />
+      </div>
     </div>
 
     <div class="notes-box no-print">
