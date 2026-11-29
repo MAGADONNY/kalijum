@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Diet Diary / Dnevnik Ishrane</title>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
   <style>
     /* OSNOVNE BOJE I PROMENLJIVE TEME */
     :root {
@@ -106,14 +108,6 @@
       color: var(--text);
       font-size: 1.2rem;
       font-weight: 400;
-    }
-
-    /* ZAGLAVLJE, QR, PACIJENT I LEGENDA SAMO ZA PDF / ŠTAMPU */
-    .print-header,
-    .print-qr-box,
-    .print-patient-bar,
-    .print-legend-box {
-      display: none;
     }
 
     .notes-box {
@@ -453,7 +447,7 @@
     }
 
     .helper-feedback {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--green);
       font-weight: 700;
       min-height: 1.2em;
@@ -491,321 +485,12 @@
       color: #888888;
       font-size: 0.78rem;
     }
-
-    /* PODEŠAVANJA ZA A4 PDF, LEKARA I ARHIVU */
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 9mm;
-      }
-
-      html, body {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-        color: #111827 !important;
-        overflow-x: hidden !important;
-      }
-
-      .container {
-        position: relative !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-
-      .no-print,
-      .hero,
-      #patientPrintBar {
-        display: none !important;
-      }
-
-      .print-header {
-        display: block !important;
-        width: 100% !important;
-        background: #15803d !important;
-        color: #ffffff !important;
-        padding: 11px 14px !important;
-        border-radius: 6px !important;
-        margin-bottom: 10px !important;
-        text-align: center !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      .print-header h2 {
-        margin: 0;
-        font-size: 1.02rem;
-        letter-spacing: 0.4px;
-        font-weight: 800;
-      }
-
-      .print-header p {
-        margin: 3px 0 0;
-        font-size: 0.76rem;
-        opacity: 0.96;
-      }
-
-      .print-qr-box {
-        display: block !important;
-        position: absolute !important;
-        top: 6px !important;
-        right: 8px !important;
-        z-index: 20 !important;
-        background: #ffffff !important;
-        padding: 4px !important;
-        border-radius: 4px !important;
-        line-height: 0 !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      .print-qr-box img {
-        display: block !important;
-        width: 88px !important;
-        height: 88px !important;
-        object-fit: contain !important;
-      }
-
-      .step-title {
-        font-size: 0.9rem;
-        margin: 10px 0 6px;
-        color: #0f172a !important;
-        break-after: avoid;
-        page-break-after: avoid;
-      }
-
-      .print-patient-bar {
-        display: block !important;
-        width: 100% !important;
-        margin-top: 32px !important;
-        margin-bottom: 12px !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .print-patient-labels {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 8px;
-        padding-right: 102px !important;
-        font-size: 0.8rem;
-        font-weight: 500;
-        color: #111827 !important;
-        margin-bottom: 3px;
-      }
-
-      .print-patient-box {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        background: #e2e8f0 !important;
-        color: #0f172a !important;
-        padding: 6px 10px;
-        border-radius: 4px;
-        font-size: 0.9rem;
-        font-weight: 800;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .totals-heading {
-        font-size: 0.88rem;
-        margin: 12px 0 6px;
-        color: #0f172a !important;
-        break-after: avoid;
-        page-break-after: avoid;
-      }
-
-      .table-wrap {
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow: visible !important;
-        background: #ffffff !important;
-        color: #0f172a !important;
-        border: 1px solid #cbd5e1 !important;
-        border-radius: 6px !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      table {
-        width: 100% !important;
-        max-width: 100% !important;
-        table-layout: fixed !important;
-      }
-
-      thead {
-        display: table-header-group;
-      }
-
-      th, td {
-        padding: 5px 6px !important;
-        font-size: 0.75rem !important;
-        line-height: 1.3 !important;
-        word-wrap: break-word !important;
-        overflow-wrap: anywhere !important;
-      }
-
-      tr {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      th {
-        background: #f1f5f9 !important;
-        color: #0f172a !important;
-        font-size: 0.73rem !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .totals-grid {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 8px !important;
-        margin-bottom: 10px !important;
-        width: 100% !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      .total-item {
-        padding: 7px 6px !important;
-        min-width: 0 !important;
-        background: #ffffff !important;
-        color: #0f172a !important;
-        border: 1px solid #cbd5e1 !important;
-        border-radius: 6px !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .total-label {
-        font-size: 0.72rem !important;
-      }
-
-      .total-val {
-        font-size: 0.94rem !important;
-        margin-top: 2px !important;
-      }
-
-      #gaugesRow {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 8px !important;
-        margin-top: 8px !important;
-        width: 100% !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      #gaugesRow > div {
-        min-width: 0 !important;
-        padding: 5px !important;
-        background: #ffffff !important;
-        color: #0f172a !important;
-        border: 1px solid #cbd5e1 !important;
-        border-radius: 6px !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      #gaugesRow > div > div:first-child {
-        color: #0f172a !important;
-        font-size: 0.72rem !important;
-        margin-bottom: 1px !important;
-      }
-
-      #gaugesRow svg {
-        max-height: 66px !important;
-      }
-
-      #gaugesRow svg text {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .total-val, .val-ok { color: #15803d !important; }
-      .total-item.over .total-val, .val-high { color: #b91c1c !important; }
-
-      .print-legend-box {
-        display: block !important;
-        margin-top: 14px !important;
-        padding: 8px 10px !important;
-        background: #f8fafc !important;
-        border: 1px solid #e2e8f0 !important;
-        border-radius: 6px !important;
-        font-size: 0.71rem !important;
-        line-height: 1.4 !important;
-        color: #334155 !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .print-legend-title {
-        font-weight: 800 !important;
-        color: #0f172a !important;
-        font-size: 0.74rem !important;
-        margin-bottom: 3px !important;
-        text-transform: uppercase;
-      }
-
-      .print-legend-lines {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
-        white-space: pre-wrap !important;
-        margin: 0 !important;
-        color: #1e293b !important;
-      }
-
-      .print-legend-disclaimer {
-        margin-top: 6px !important;
-        font-size: 0.68rem !important;
-        color: #475569 !important;
-        text-align: center !important;
-      }
-
-      .footer-box {
-        position: static !important;
-        width: 100% !important;
-        margin-top: 14px !important;
-        padding: 8px 0 0 0 !important;
-        background: #ffffff !important;
-        border-top: 1px solid #cbd5e1 !important;
-        line-height: 1.3 !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .footer-box p {
-        margin: 1px 0 !important;
-      }
-
-      .footer-title { color: #0f172a !important; font-size: 0.78rem !important; }
-      .footer-contact { color: #0369a1 !important; font-size: 0.74rem !important; }
-      .footer-powered { font-size: 0.65rem !important; }
-    }
   </style>
 </head>
 <body>
   <div class="container">
     <!-- IZBOR JEZIKA -->
-    <div class="lang-top no-print">
+    <div class="lang-top">
       <div class="lang-title">🌐 Jezik / Language / Idioma / Sprache</div>
       <div class="lang-flags">
         <button type="button" class="flag-btn active" data-lang="sr" title="Srpski">🇷🇸</button>
@@ -832,28 +517,17 @@
       <p class="subtitle" id="appSubtitle">provera nivoa minerala u namirnicama sa zbirom dnevnog unosa</p>
     </header>
 
-    <!-- ZAGLAVLJE SAMO ZA PDF / ŠTAMPU -->
-    <div class="print-header" id="printHeader">
-      <h2 id="printHeaderTitle">DNEVNIK ISHRANE I UNOSA MINERALA</h2>
-      <p id="printHeaderSub">Izveštaj dnevnog unosa kalijuma, fosfora i natrijuma</p>
-    </div>
-
-    <!-- QR KOD U GORNJEM DESNOM UGLU (PREKO IVICE ZELENOG BOKSA) -->
-    <div class="print-qr-box" id="printQrBox">
-      <img src="./qr.jpg" alt="QR kod" />
-    </div>
-
-    <div class="notes-box no-print">
+    <div class="notes-box">
       <p id="unitNote">⚠️ Vrednosti minerala u tabeli su izražene u miligramima (mg) na 100 grama namirnice.</p>
       <p id="dailyNote">ℹ️ Preporučeni dnevni unos: Kalijum 1200-1500mg | Fosfor 800-1000mg | Natrijum max 1500-2000mg</p>
     </div>
 
     <div id="errorBox" class="error-box"></div>
 
-    <hr class="divider no-print" />
+    <hr class="divider" />
 
     <!-- KORAK 1: IZBOR NAMIRNICE -->
-    <section class="no-print">
+    <section>
       <h2 class="step-title" id="step1Title">🔍 Korak 1: Izaberite namirnicu (Lista je sortirana po abecedi A-Z)</h2>
       <div class="combo-wrap" id="comboWrap">
         <input
@@ -871,10 +545,10 @@
       <div class="status-note" id="dbStatus">Učitavanje baze...</div>
     </section>
 
-    <hr class="divider no-print" />
+    <hr class="divider" />
 
     <!-- KORAK 2: KOLIČINA U GRAMIMA -->
-    <section class="no-print">
+    <section>
       <h2 class="step-title" id="step2Title">⚖️ Korak 2: Upišite količinu namirnice u gramima</h2>
       <div class="field" style="margin-bottom: 14px;">
         <input id="gramsInput" type="number" min="1" max="5000" step="10" value="100" aria-label="Količina u gramima" />
@@ -884,21 +558,8 @@
 
     <!-- DNEVNIK, ZBIR, NIVELATORI, PODACI O PACIJENTU I AKCIJE -->
     <section id="diarySection">
-      <hr class="divider no-print" />
-
-      <!-- BLOK SA PODACIMA O PACIJENTU SAMO ZA PDF / ŠTAMPU -->
-      <div class="print-patient-bar" id="printPatientBar">
-        <div class="print-patient-labels">
-          <span id="printPatientCombinedLabel">Ime i prezime / godina rođenja:</span>
-          <span id="printDateLabel">Datum:</span>
-        </div>
-        <div class="print-patient-box">
-          <span id="printPatientValue">—</span>
-          <span id="printDateValue"></span>
-        </div>
-      </div>
-
-      <h2 class="step-title" id="tableTitle">Vaš današnji dnevnik ishrane i uneti obroci</h2>
+      <hr class="divider" />
+      <h2 class="step-title" id="tableTitle">📋 Vaš današnji dnevnik ishrane i uneti obroci</h2>
 
       <div class="table-wrap">
         <table>
@@ -909,7 +570,7 @@
               <th class="num" id="thK">Kalijum (mg)</th>
               <th class="num" id="thP">Fosfor (mg)</th>
               <th class="num" id="thNa">Natrijum (mg)</th>
-              <th class="num no-print" id="thAction">Ukloni</th>
+              <th class="num" id="thAction">Ukloni</th>
             </tr>
           </thead>
           <tbody id="diaryBody"></tbody>
@@ -936,15 +597,6 @@
       <!-- KRUŽNI SVG NIVELATORI -->
       <div id="gaugesRow" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:14px;"></div>
 
-      <!-- LEGENDA I NAPOMENA SAMO ZA PDF / ŠTAMPU -->
-      <div class="print-legend-box" id="printLegendBox">
-        <div class="print-legend-title">LEGENDA - GRANICNE VREDNOSTI (24h):</div>
-        <div class="print-legend-lines">* KALIJUM:  Zelena boja = do 1500.00 mg  |  Crvena boja ! = preko 1500.00 mg
-* FOSFOR:   Zelena boja = do 1000.00 mg  |  Crvena boja ! = preko 1000.00 mg
-* NATRIJUM: Zelena boja = do 2000.00 mg  |  Crvena boja ! = preko 2000.00 mg (oko 5g soli)</div>
-        <div class="print-legend-disclaimer">Izvestaj generisan putem AI je informativnog karaktera i ne predstavlja medicinski savet.</div>
-      </div>
-
       <!-- PODACI O PACIJENTU ZA DOKTORA I PDF -->
       <div id="patientPrintBar" class="patient-bar">
         <div class="patient-field">
@@ -961,26 +613,26 @@
         </div>
       </div>
 
-      <div class="actions-stack no-print">
-        <button id="printBtn" class="action-btn btn-green" type="button">📄 Napravi / Sačuvaj PDF za lekara</button>
+      <div class="actions-stack">
+        <button id="downloadPdfBtn" class="action-btn btn-green" type="button">📥 Preuzmi PDF izveštaj</button>
         <div class="helper-tip" id="pdfHelperTip">
-          💡 Kada se otvori prozor, izaberite „Sačuvaj kao PDF“ (ili „Save as PDF“) da sačuvate izveštaj u telefon ili računar.
+          💡 Klikom na dugme odmah se pravi i preuzima PDF fajl (.pdf) spreman za lekara ili arhivu.
         </div>
         <div class="actions-row">
-          <button id="shareBtn" class="action-btn btn-blue" type="button">📤 Podeli / Pošalji izveštaj</button>
+          <button id="sharePdfBtn" class="action-btn btn-blue" type="button">📤 Pošalji PDF fajl</button>
           <button id="clearBtn" class="action-btn btn-secondary" type="button">🗑️ Isprazni kompletan dnevnik</button>
         </div>
         <div class="helper-feedback" id="actionFeedback" aria-live="polite"></div>
       </div>
     </section>
 
-    <hr class="divider no-print" />
+    <hr class="divider" />
 
     <!-- FUTER -->
     <footer class="footer-box" id="appFooter">
       <p class="footer-title">♣️♦️♥️♠️ MAGICOMP &amp; AI Gemini</p>
       <p class="footer-contact">magy@usa.com &nbsp;&nbsp;|&nbsp;&nbsp; Tel.+38163310850</p>
-      <p class="footer-powered">Powered by HTML &amp; PYTHON</p>
+      <p class="footer-powered">Powered by HTML &amp; JS</p>
     </footer>
   </div>
 
@@ -994,9 +646,21 @@
       sr: {
         title: "♠️♥️Dnevnik Ishrane♦️♣️",
         subtitle: "provera nivoa minerala u namirnicama sa zbirom dnevnog unosa",
-        printTitle: "DNEVNIK ISHRANE I UNOSA MINERALA",
-        printSub: "Izveštaj dnevnog unosa kalijuma, fosfora i natrijuma",
-        printCombinedLabel: "Ime i prezime / godina rođenja:",
+        pdfTitle: "DNEVNIK ISHRANE & UNOSA MINERALA",
+        pdfSub: "Izvestaj dnevnog unosa kalijuma, fosfora i natrijuma",
+        pdfPatientLabel: "Ime i prezime / godina rodjenja:",
+        pdfDateLabel: "Datum:",
+        pdfSummaryTitle: "REZIME UKUPNOG DNEVNOG UNOSA:",
+        pdfStatusOk: "[OK] U granicama",
+        pdfStatusOver: "Prekoraceno",
+        pdfLegendTitle: "LEGENDA - GRANICNE VREDNOSTI (24h):",
+        pdfLegendLines: [
+          "* KALIJUM:  Zelena boja = do 1500.00 mg  |  Crvena boja ! = preko 1500.00 mg",
+          "* FOSFOR:   Zelena boja = do 1000.00 mg  |  Crvena boja ! = preko 1000.00 mg",
+          "* NATRIJUM: Zelena boja = do 2000.00 mg  |  Crvena boja ! = preko 2000.00 mg (oko 5g soli)"
+        ],
+        pdfDisclaimer: "Izvestaj generisan putem AI je informativnog karaktera i ne predstavlja medicinski savet.",
+        pdfFooter: "Written by MAGICOMP  magy@usa.com  +38163310850  |  Powered by HTML & JS",
         patientName: "Ime i prezime:",
         patientNamePh: "npr. Petar Petrović",
         patientYear: "Godina rođenja:",
@@ -1008,7 +672,7 @@
         step1Title: "🔍 Korak 1: Izaberite namirnicu (Lista je sortirana po abecedi A-Z)",
         comboPlaceholder: "Ukucaj ili izaberi namirnicu...",
         step2Title: "⚖️ Korak 2: Upišite količinu namirnice u gramima",
-        tableTitle: "Vaš današnji dnevnik ishrane i uneti obroci",
+        tableTitle: "📋 Vaš današnji dnevnik ishrane i uneti obroci",
         totalsHeading: "📊 UKUPAN DNEVNI ZBIR SVIH UNETIH OBROKA:",
         addBtn: "➕ Dodaj obrok u moj dnevnik",
         kLabel: "Kalijum (mg)",
@@ -1019,12 +683,13 @@
         thAction: "Ukloni",
         removeBtn: "Obriši",
         clearBtn: "🗑️ Isprazni kompletan dnevnik",
-        printBtn: "📄 Napravi / Sačuvaj PDF za lekara",
-        shareBtn: "📤 Podeli / Pošalji izveštaj",
-        pdfTip: "💡 Kada se otvori prozor, izaberite „Sačuvaj kao PDF“ (ili „Save as PDF“) da sačuvate izveštaj.",
-        sharedOk: "Izveštaj je poslat / podeljen.",
-        copiedOk: "Tekstualni rezime je kopiran — možete ga nalepiti u poruku ili e-mail.",
-        copyFallbackErr: "Nije moguće automatski kopirati tekst na ovom uređaju.",
+        downloadPdfBtn: "📥 Preuzmi PDF izveštaj",
+        sharePdfBtn: "📤 Pošalji PDF fajl",
+        pdfTip: "💡 Klikom na dugme odmah se pravi i preuzima PDF fajl (.pdf) spreman za lekara ili arhivu.",
+        pdfReady: (fname) => `PDF fajl „${fname}“ je napravljen i pokrenuto je preuzimanje.`,
+        pdfShared: "PDF fajl je poslat / podeljen.",
+        pdfFallbackDownloaded: (fname) => `Ovaj uređaj ne podržava direktno slanje PDF fajla — sačuvan je „${fname}“ u preuzimanjima (Downloads) pa ga možete priložiti u poruku ili e-mail.`,
+        pdfError: "Nije uspelo pravljenje PDF fajla. Proverite internet vezu za učitavanje PDF biblioteke.",
         loading: "Učitavanje baze...",
         loaded: (n) => `Učitano namirnica: ${n}`,
         filtered: (shown, total) => `Pronađeno: ${shown} od ${total}`,
@@ -1036,9 +701,21 @@
       en: {
         title: "♠️♥️Diet Diary♦️♣️",
         subtitle: "mineral levels tracking with daily intake sum",
-        printTitle: "DIET DIARY & MINERAL INTAKE REPORT",
-        printSub: "Daily intake summary for potassium, phosphorus and sodium",
-        printCombinedLabel: "Name and surname / year of birth:",
+        pdfTitle: "DIET DIARY & MINERAL INTAKE REPORT",
+        pdfSub: "Daily intake summary for potassium, phosphorus and sodium",
+        pdfPatientLabel: "Name and surname / year of birth:",
+        pdfDateLabel: "Date:",
+        pdfSummaryTitle: "DAILY TOTAL SUMMARY:",
+        pdfStatusOk: "[OK] Within limits",
+        pdfStatusOver: "Exceeded",
+        pdfLegendTitle: "LEGEND - DAILY LIMITS (24h):",
+        pdfLegendLines: [
+          "* POTASSIUM:  Green = up to 1500.00 mg  |  Red ! = over 1500.00 mg",
+          "* PHOSPHORUS: Green = up to 1000.00 mg  |  Red ! = over 1000.00 mg",
+          "* SODIUM:     Green = up to 2000.00 mg  |  Red ! = over 2000.00 mg (~5g salt)"
+        ],
+        pdfDisclaimer: "This AI-generated report is for informational purposes only and is not medical advice.",
+        pdfFooter: "Written by MAGICOMP  magy@usa.com  +38163310850  |  Powered by HTML & JS",
         patientName: "Name and surname:",
         patientNamePh: "e.g. John Doe",
         patientYear: "Year of birth:",
@@ -1050,7 +727,7 @@
         step1Title: "🔍 Step 1: Type or select food (A-Z sorted):",
         comboPlaceholder: "Type or select a food item...",
         step2Title: "⚖️ Step 2: Enter the amount of food consumed (in grams):",
-        tableTitle: "Your daily diet log and entered meals",
+        tableTitle: "📋 Your daily diet log and entered meals",
         totalsHeading: "📊 TOTAL DAILY SUM OF ALL ENTERED MEALS:",
         addBtn: "➕ Add meal to my diary",
         kLabel: "Potassium (mg)",
@@ -1061,12 +738,13 @@
         thAction: "Remove",
         removeBtn: "Delete",
         clearBtn: "🗑️ Clear complete diary",
-        printBtn: "📄 Create / Save PDF for doctor",
-        shareBtn: "📤 Share / Send report",
-        pdfTip: "💡 When the print dialog opens, choose “Save as PDF” to keep a copy on your device.",
-        sharedOk: "Report shared.",
-        copiedOk: "Summary copied — you can paste it into a message or email.",
-        copyFallbackErr: "Could not copy text automatically on this device.",
+        downloadPdfBtn: "📥 Download PDF report",
+        sharePdfBtn: "📤 Share PDF file",
+        pdfTip: "💡 Clicking the button immediately creates and downloads a PDF file (.pdf) ready for your doctor or archive.",
+        pdfReady: (fname) => `PDF file “${fname}” has been created and downloaded.`,
+        pdfShared: "PDF file shared.",
+        pdfFallbackDownloaded: (fname) => `Direct PDF sharing is not supported on this device — “${fname}” was saved to Downloads so you can attach it.`,
+        pdfError: "Could not create the PDF file. Please check your connection to load the PDF library.",
         loading: "Loading database...",
         loaded: (n) => `Foods loaded: ${n}`,
         filtered: (shown, total) => `Matches: ${shown} of ${total}`,
@@ -1078,9 +756,21 @@
       es: {
         title: "♠️♥️Diario de Alimentación♦️♣️",
         subtitle: "seguimiento de minerales con suma de ingesta diaria",
-        printTitle: "DIARIO DE ALIMENTACIÓN Y MINERALES",
-        printSub: "Informe diario de potasio, fósforo y sodio",
-        printCombinedLabel: "Nombre y apellido / año de nacimiento:",
+        pdfTitle: "DIARIO DE ALIMENTACION Y MINERALES",
+        pdfSub: "Informe diario de potasio, fosforo y sodio",
+        pdfPatientLabel: "Nombre y apellido / ano de nacimiento:",
+        pdfDateLabel: "Fecha:",
+        pdfSummaryTitle: "RESUMEN TOTAL DIARIO:",
+        pdfStatusOk: "[OK] Dentro del limite",
+        pdfStatusOver: "Excedido",
+        pdfLegendTitle: "LEYENDA - LIMITES DIARIOS (24h):",
+        pdfLegendLines: [
+          "* POTASIO:  Verde = hasta 1500.00 mg  |  Rojo ! = mas de 1500.00 mg",
+          "* FOSFORO:  Verde = hasta 1000.00 mg  |  Rojo ! = mas de 1000.00 mg",
+          "* SODIO:    Verde = hasta 2000.00 mg  |  Rojo ! = mas de 2000.00 mg (~5g sal)"
+        ],
+        pdfDisclaimer: "Informe generado por IA con fines informativos; no constituye consejo medico.",
+        pdfFooter: "Written by MAGICOMP  magy@usa.com  +38163310850  |  Powered by HTML & JS",
         patientName: "Nombre y apellido:",
         patientNamePh: "p. ej. Juan Pérez",
         patientYear: "Año de nacimiento:",
@@ -1092,7 +782,7 @@
         step1Title: "🔍 Paso 1: Escriba o elija un alimento (Ordenado A-Z):",
         comboPlaceholder: "Escribe o elige un alimento...",
         step2Title: "⚖️ Paso 2: Ingrese la cantidad de alimento (en gramos):",
-        tableTitle: "Su registro diario de dieta y comidas ingresadas",
+        tableTitle: "📋 Su registro diario de dieta y comidas ingresadas",
         totalsHeading: "📊 SUMA TOTAL DIARIA DE TODAS LAS COMIDAS INGRESADAS:",
         addBtn: "➕ Añadir comida a mi diario",
         kLabel: "Potasio (mg)",
@@ -1103,12 +793,13 @@
         thAction: "Quitar",
         removeBtn: "Borrar",
         clearBtn: "🗑️ Vaciar diario completo",
-        printBtn: "📄 Crear / Guardar PDF para el médico",
-        shareBtn: "📤 Compartir / Enviar informe",
-        pdfTip: "💡 Cuando se abra la ventana, elija „Guardar como PDF“ para guardar el informe.",
-        sharedOk: "Informe compartido.",
-        copiedOk: "Resumen copiado: puede pegarlo en un mensaje o correo.",
-        copyFallbackErr: "No se pudo copiar el texto automáticamente en este dispositivo.",
+        downloadPdfBtn: "📥 Descargar informe PDF",
+        sharePdfBtn: "📤 Enviar archivo PDF",
+        pdfTip: "💡 Al hacer clic se genera y descarga de inmediato un archivo PDF (.pdf) listo para su médico.",
+        pdfReady: (fname) => `Se creó y descargó el archivo PDF „${fname}“.`,
+        pdfShared: "Archivo PDF compartido.",
+        pdfFallbackDownloaded: (fname) => `Este dispositivo no permite compartir el PDF directamente — se guardó „${fname}“ en Descargas para adjuntarlo.`,
+        pdfError: "No se pudo crear el PDF. Revise la conexión para cargar la librería PDF.",
         loading: "Cargando base de datos...",
         loaded: (n) => `Alimentos cargados: ${n}`,
         filtered: (shown, total) => `Coincidencias: ${shown} de ${total}`,
@@ -1120,9 +811,21 @@
       de: {
         title: "♠️♥️Ernährungstagebuch♦️♣️",
         subtitle: "Überwachung des Mineralstoffgehalts mit täglicher Gesamtaufnahme",
-        printTitle: "ERNÄHRUNGSTAGEBUCH & MINERALSTOFFE",
-        printSub: "Tagesbericht für Kalium, Phosphor und Natrium",
-        printCombinedLabel: "Name und Vorname / Geburtsjahr:",
+        pdfTitle: "ERNÄHRUNGSTAGEBUCH & MINERALSTOFFE",
+        pdfSub: "Tagesbericht fuer Kalium, Phosphor und Natrium",
+        pdfPatientLabel: "Name und Vorname / Geburtsjahr:",
+        pdfDateLabel: "Datum:",
+        pdfSummaryTitle: "TAGESGESAMTSUMME:",
+        pdfStatusOk: "[OK] Im Rahmen",
+        pdfStatusOver: "Ueberschritten",
+        pdfLegendTitle: "LEGENDE - GRENZWERTE (24h):",
+        pdfLegendLines: [
+          "* KALIUM:   Gruen = bis 1500.00 mg  |  Rot ! = ueber 1500.00 mg",
+          "* PHOSPHOR: Gruen = bis 1000.00 mg  |  Rot ! = ueber 1000.00 mg",
+          "* NATRIUM:  Gruen = bis 2000.00 mg  |  Rot ! = ueber 2000.00 mg (ca. 5g Salz)"
+        ],
+        pdfDisclaimer: "Dieser KI-Bericht dient nur zu Informationszwecken und ersetzt keine aerztliche Beratung.",
+        pdfFooter: "Written by MAGICOMP  magy@usa.com  +38163310850  |  Powered by HTML & JS",
         patientName: "Name und Vorname:",
         patientNamePh: "z. B. Max Mustermann",
         patientYear: "Geburtsjahr:",
@@ -1134,7 +837,7 @@
         step1Title: "🔍 Schritt 1: Lebensmittel eingeben oder wählen (A-Z sortiert):",
         comboPlaceholder: "Lebensmittel eingeben oder wählen...",
         step2Title: "⚖️ Schritt 2: Verzehrte Menge in Gramm eingeben:",
-        tableTitle: "Ihr tägliches Ernährungsprotokoll und eingegebene Mahlzeiten",
+        tableTitle: "📋 Ihr tägliches Ernährungsprotokoll und eingegebene Mahlzeiten",
         totalsHeading: "📊 TÄGLICHE GESAMTSUMME ALLER EINGEGEBENEN MAHLZEITEN:",
         addBtn: "➕ Mahlzeit hinzufügen",
         kLabel: "Kalium (mg)",
@@ -1145,12 +848,13 @@
         thAction: "Entfernen",
         removeBtn: "Löschen",
         clearBtn: "🗑️ Tagebuch leeren",
-        printBtn: "📄 PDF für den Arzt erstellen / speichern",
-        shareBtn: "📤 Bericht teilen / senden",
-        pdfTip: "💡 Wählen Sie im Druckfenster „Als PDF speichern“, um den Bericht zu sichern.",
-        sharedOk: "Bericht geteilt.",
-        copiedOk: "Zusammenfassung kopiert — Sie können sie in eine Nachricht oder E-Mail einfügen.",
-        copyFallbackErr: "Text konnte auf diesem Gerät nicht automatisch kopiert werden.",
+        downloadPdfBtn: "📥 PDF-Bericht herunterladen",
+        sharePdfBtn: "📤 PDF-Datei senden",
+        pdfTip: "💡 Beim Klick wird sofort eine PDF-Datei (.pdf) erstellt und heruntergeladen.",
+        pdfReady: (fname) => `Die PDF-Datei „${fname}“ wurde erstellt und heruntergeladen.`,
+        pdfShared: "PDF-Datei geteilt.",
+        pdfFallbackDownloaded: (fname) => `Direktes Teilen von PDF wird hier nicht unterstützt — „${fname}“ wurde in Downloads gespeichert.`,
+        pdfError: "PDF konnte nicht erstellt werden. Bitte Verbindung prüfen.",
         loading: "Datenbank wird geladen...",
         loaded: (n) => `Lebensmittel geladen: ${n}`,
         filtered: (shown, total) => `Treffer: ${shown} von ${total}`,
@@ -1175,39 +879,12 @@
       if (fb) fb.textContent = msg || "";
     }
 
-    // AUTOMATSKI UPIŠI DANAŠNJI DATUM I AŽURIRAJ BLOK PACIJENTA ZA ŠTAMPU
-    function syncPrintPatientMeta() {
-      const t = I18N[currentLang] || I18N.sr;
+    function updateReportDate() {
       const dateEl = el("reportDateVal");
       const now = new Date();
       const dateStr = now.toLocaleDateString(currentLang === "sr" ? "sr-RS" : currentLang);
-
-      if (dateEl) {
-        dateEl.textContent = dateStr;
-      }
-
-      if (el("printPatientCombinedLabel")) {
-        el("printPatientCombinedLabel").textContent = t.printCombinedLabel;
-      }
-      if (el("printDateLabel")) {
-        el("printDateLabel").textContent = t.reportDate;
-      }
-      if (el("printDateValue")) {
-        el("printDateValue").textContent = dateStr;
-      }
-      if (el("printPatientValue")) {
-        const nameVal = (el("patientName")?.value || "").trim();
-        const yearVal = (el("patientYear")?.value || "").trim();
-        let combined = nameVal || t.notProvided;
-        if (yearVal) {
-          combined = nameVal ? `${nameVal} (${yearVal})` : `(${yearVal})`;
-        }
-        el("printPatientValue").textContent = combined;
-      }
-    }
-
-    function updateReportDate() {
-      syncPrintPatientMeta();
+      if (dateEl) dateEl.textContent = dateStr;
+      return dateStr;
     }
 
     function toNum(v) {
@@ -1411,7 +1088,7 @@
           tdNa.textContent = format2(naVal);
 
           const tdAct = document.createElement("td");
-          tdAct.className = "num no-print";
+          tdAct.className = "num";
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "btn-danger";
@@ -1438,84 +1115,6 @@
       renderGauges(sumK, sumP, sumNa);
 
       el("clearBtn").disabled = diary.length === 0;
-    }
-
-    // TEKSTUALNI REZIME ZA DELJENJE / SLANJE LEKARU ILI PORODICI
-    function buildReportSummaryText() {
-      const t = I18N[currentLang] || I18N.sr;
-      const nameVal = (el("patientName")?.value || "").trim();
-      const yearVal = (el("patientYear")?.value || "").trim();
-      const patientText = nameVal
-        ? (yearVal ? `${nameVal} (${yearVal})` : nameVal)
-        : (yearVal ? `(${yearVal})` : t.notProvided);
-      const dateText = (el("reportDateVal")?.textContent || "").trim();
-
-      let sumK = 0, sumP = 0, sumNa = 0;
-      const lines = diary.map((entry) => {
-        const factor = entry.grams / 100;
-        const kVal = toNum(entry.food.k) * factor;
-        const pVal = toNum(entry.food.p) * factor;
-        const naVal = toNum(entry.food.na) * factor;
-        sumK += kVal;
-        sumP += pVal;
-        sumNa += naVal;
-        return `- ${getFoodName(entry.food, currentLang)}: ${format2(entry.grams)} g`;
-      });
-
-      return [
-        t.printTitle,
-        `${t.printCombinedLabel} ${patientText}`,
-        `${t.reportDate} ${dateText}`,
-        "",
-        ...lines,
-        "",
-        `${t.kLabel}: ${format2(sumK)} mg (limit ${LIMITS.k} mg)`,
-        `${t.pLabel}: ${format2(sumP)} mg (limit ${LIMITS.p} mg)`,
-        `${t.naLabel}: ${format2(sumNa)} mg (limit ${LIMITS.na} mg)`
-      ].join("\n");
-    }
-
-    async function handleShareReport() {
-      const t = I18N[currentLang] || I18N.sr;
-      const summary = buildReportSummaryText();
-
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: t.printTitle,
-            text: summary
-          });
-          setActionFeedback(t.sharedOk);
-          return;
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-        }
-      }
-
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(summary);
-          setActionFeedback(t.copiedOk);
-          return;
-        }
-      } catch (_) {
-        // probaj fallback
-      }
-
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = summary;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        const ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-        setActionFeedback(ok ? t.copiedOk : t.copyFallbackErr);
-      } catch (_) {
-        setActionFeedback(t.copyFallbackErr);
-      }
     }
 
     // SVG KRUŽNI NIVELATORI
@@ -1582,6 +1181,289 @@
         renderSingleGauge(nLbl, ukN, 2500, LIMITS.na);
     }
 
+    // POMOĆNE FUNKCIJE ZA PRAVI PDF (jsPDF)
+    function sanitizePdfAscii(str) {
+      const map = {
+        "č": "c", "ć": "c", "š": "s", "ž": "z", "đ": "dj",
+        "Č": "C", "Ć": "C", "Š": "S", "Ž": "Z", "Đ": "Dj",
+        "ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss",
+        "Ä": "Ae", "Ö": "Oe", "Ü": "Ue",
+        "á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u", "ñ": "n",
+        "Á": "A", "É": "E", "Í": "I", "Ó": "O", "Ú": "U", "Ñ": "N"
+      };
+      return String(str || "")
+        .replace(/[čćšžđČĆŠŽĐäöüÄÖÜáéíóúñÁÉÍÓÚÑ]/g, (ch) => map[ch] || ch)
+        .replace(/[^\x20-\x7E]/g, " ");
+    }
+
+    function loadQrImageDataUrl() {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = img.naturalWidth || 200;
+            canvas.height = img.naturalHeight || 200;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0);
+            resolve(canvas.toDataURL("image/jpeg", 0.92));
+          } catch (_) {
+            resolve(null);
+          }
+        };
+        img.onerror = () => resolve(null);
+        img.src = "./qr.jpg";
+      });
+    }
+
+    async function buildPdfDocument() {
+      const jspdfLib = window.jspdf && window.jspdf.jsPDF;
+      if (!jspdfLib || typeof jspdfLib !== "function") {
+        throw new Error("jsPDF not loaded");
+      }
+
+      const t = I18N[currentLang] || I18N.sr;
+      const doc = new jspdfLib({ orientation: "portrait", unit: "mm", format: "a4" });
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 14;
+      const contentWidth = pageWidth - margin * 2;
+
+      const dateStr = sanitizePdfAscii(updateReportDate());
+      const rawName = (el("patientName")?.value || "").trim();
+      const rawYear = (el("patientYear")?.value || "").trim();
+      const cleanName = sanitizePdfAscii(rawName).toUpperCase();
+      const cleanYear = sanitizePdfAscii(rawYear);
+      const patientCombined = cleanName
+        ? (cleanYear ? `${cleanName} (${cleanYear})` : cleanName)
+        : (cleanYear ? `(${cleanYear})` : "-");
+
+      // 1. Zeleno zaglavlje
+      doc.setFillColor(21, 128, 61);
+      doc.rect(margin, 10, contentWidth, 18, "F");
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13);
+      doc.text(sanitizePdfAscii(t.pdfTitle), pageWidth / 2 - 12, 17.5, { align: "center" });
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.text(sanitizePdfAscii(t.pdfSub), pageWidth / 2 - 12, 23, { align: "center" });
+
+      // QR slika preko ivice zelenog boksa u gornjem desnom uglu
+      const qrDataUrl = await loadQrImageDataUrl();
+      if (qrDataUrl) {
+        const qrSize = 24;
+        const qrX = pageWidth - margin - qrSize - 1;
+        const qrY = 8;
+        doc.setFillColor(255, 255, 255);
+        doc.rect(qrX - 1, qrY - 1, qrSize + 2, qrSize + 2, "F");
+        doc.addImage(qrDataUrl, "JPEG", qrX, qrY, qrSize, qrSize);
+      }
+
+      // 2. Podaci o pacijentu i datum
+      const labelY = 36;
+      doc.setTextColor(30, 41, 59);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.text(sanitizePdfAscii(t.pdfPatientLabel), margin, labelY);
+      doc.text(sanitizePdfAscii(t.pdfDateLabel), pageWidth - margin - 28, labelY, { align: "right" });
+
+      const boxY = labelY + 2;
+      doc.setFillColor(226, 232, 240);
+      doc.rect(margin, boxY, contentWidth, 10, "F");
+
+      doc.setTextColor(15, 23, 42);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9.5);
+      doc.text(patientCombined, margin + 3, boxY + 6.5);
+      doc.text(dateStr, pageWidth - margin - 3, boxY + 6.5, { align: "right" });
+
+      // 3. Tabela obroka
+      let sumK = 0, sumP = 0, sumNa = 0;
+      const mealRows = diary.map((entry) => {
+        const factor = entry.grams / 100;
+        const kVal = toNum(entry.food.k) * factor;
+        const pVal = toNum(entry.food.p) * factor;
+        const naVal = toNum(entry.food.na) * factor;
+        sumK += kVal;
+        sumP += pVal;
+        sumNa += naVal;
+        return [
+          sanitizePdfAscii(getFoodName(entry.food, currentLang)),
+          `${format2(entry.grams)} g`,
+          format2(kVal),
+          format2(pVal),
+          format2(naVal)
+        ];
+      });
+
+      const tableBody = mealRows.length > 0
+        ? mealRows
+        : [[sanitizePdfAscii(t.emptyRow), "-", "-", "-", "-"]];
+
+      doc.autoTable({
+        startY: boxY + 14,
+        margin: { left: margin, right: margin },
+        head: [[
+          sanitizePdfAscii(t.thFood),
+          sanitizePdfAscii(t.thGrams),
+          sanitizePdfAscii(t.kLabel),
+          sanitizePdfAscii(t.pLabel),
+          sanitizePdfAscii(t.naLabel)
+        ]],
+        body: tableBody,
+        theme: "grid",
+        styles: {
+          font: "helvetica",
+          fontSize: 8.5,
+          cellPadding: 2.2,
+          textColor: [30, 41, 59]
+        },
+        headStyles: {
+          fillColor: [52, 73, 94],
+          textColor: [255, 255, 255],
+          fontStyle: "bold"
+        },
+        columnStyles: {
+          0: { cellWidth: contentWidth * 0.40 },
+          1: { halign: "right", cellWidth: contentWidth * 0.15 },
+          2: { halign: "right", cellWidth: contentWidth * 0.15 },
+          3: { halign: "right", cellWidth: contentWidth * 0.15 },
+          4: { halign: "right", cellWidth: contentWidth * 0.15 }
+        }
+      });
+
+      // 4. Rezime dnevnog unosa
+      let nextY = (doc.lastAutoTable?.finalY || boxY + 25) + 8;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text(sanitizePdfAscii(t.pdfSummaryTitle), margin, nextY);
+
+      const summaryRows = [
+        [
+          sanitizePdfAscii(t.kLabel),
+          `${format2(sumK)} mg`,
+          `${format2(LIMITS.k)} mg`,
+          sumK > LIMITS.k ? sanitizePdfAscii(t.pdfStatusOver) : sanitizePdfAscii(t.pdfStatusOk)
+        ],
+        [
+          sanitizePdfAscii(t.pLabel),
+          `${format2(sumP)} mg`,
+          `${format2(LIMITS.p)} mg`,
+          sumP > LIMITS.p ? sanitizePdfAscii(t.pdfStatusOver) : sanitizePdfAscii(t.pdfStatusOk)
+        ],
+        [
+          sanitizePdfAscii(t.naLabel),
+          `${format2(sumNa)} mg`,
+          `${format2(LIMITS.na)} mg`,
+          sumNa > LIMITS.na ? sanitizePdfAscii(t.pdfStatusOver) : sanitizePdfAscii(t.pdfStatusOk)
+        ]
+      ];
+
+      doc.autoTable({
+        startY: nextY + 2.5,
+        margin: { left: margin, right: margin },
+        head: [["Mineral", "Ukupno / Total", "Limit", "Status"]],
+        body: summaryRows,
+        theme: "grid",
+        styles: {
+          font: "helvetica",
+          fontSize: 8.5,
+          cellPadding: 2.2,
+          textColor: [30, 41, 59]
+        },
+        headStyles: {
+          fillColor: [226, 232, 240],
+          textColor: [15, 23, 42],
+          fontStyle: "bold"
+        },
+        didParseCell: (data) => {
+          if (data.section === "body" && data.column.index === 3) {
+            const val = String(data.cell.raw || "");
+            const isOver = val.toLowerCase().includes("prek") || val.toLowerCase().includes("exc") || val.toLowerCase().includes("ueb");
+            data.cell.styles.textColor = isOver ? [185, 28, 28] : [21, 128, 61];
+            data.cell.styles.fontStyle = "bold";
+          }
+        }
+      });
+
+      // 5. Legenda, napomena i futer
+      let legY = (doc.lastAutoTable?.finalY || nextY + 25) + 8;
+      if (legY > pageHeight - 44) {
+        doc.addPage();
+        legY = 16;
+      }
+
+      doc.setFont("courier", "bold");
+      doc.setFontSize(8);
+      doc.setTextColor(30, 41, 59);
+      doc.text(sanitizePdfAscii(t.pdfLegendTitle), margin, legY);
+
+      doc.setFont("courier", "normal");
+      doc.setFontSize(7.5);
+      doc.setTextColor(51, 65, 85);
+      t.pdfLegendLines.forEach((line, idx) => {
+        doc.text(sanitizePdfAscii(line), margin, legY + 4.5 + idx * 3.8);
+      });
+
+      const discY = legY + 18;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text(sanitizePdfAscii(t.pdfDisclaimer), pageWidth / 2, discY, { align: "center" });
+
+      doc.setFillColor(226, 232, 240);
+      doc.rect(margin, discY + 3, contentWidth, 7, "F");
+      doc.setTextColor(30, 41, 59);
+      doc.setFontSize(7.5);
+      doc.text(sanitizePdfAscii(t.pdfFooter), pageWidth / 2, discY + 7.5, { align: "center" });
+
+      const safeFileNamePart = (cleanName || "Izvestaj").replace(/[^A-Za-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "Izvestaj";
+      const fileName = `Izvestaj_${safeFileNamePart}.pdf`;
+      const blob = doc.output("blob");
+      return { doc, blob, fileName };
+    }
+
+    async function handleDownloadPdf() {
+      const t = I18N[currentLang] || I18N.sr;
+      try {
+        const { doc, fileName } = await buildPdfDocument();
+        doc.save(fileName);
+        setActionFeedback(t.pdfReady(fileName));
+      } catch (_) {
+        setActionFeedback(t.pdfError);
+      }
+    }
+
+    async function handleSharePdf() {
+      const t = I18N[currentLang] || I18N.sr;
+      try {
+        const { doc, blob, fileName } = await buildPdfDocument();
+        const file = new File([blob], fileName, { type: "application/pdf" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          await navigator.share({
+            title: fileName,
+            files: [file]
+          });
+          setActionFeedback(t.pdfShared);
+          return;
+        }
+
+        doc.save(fileName);
+        setActionFeedback(t.pdfFallbackDownloaded(fileName));
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        setActionFeedback(t.pdfError);
+      }
+    }
+
     // PROMENA JEZIKA NA CELOJ STRANICI
     function setLanguage(lang) {
       currentLang = I18N[lang] ? lang : "sr";
@@ -1596,8 +1478,6 @@
 
       el("appTitle").textContent = t.title;
       el("appSubtitle").textContent = t.subtitle;
-      el("printHeaderTitle").textContent = t.printTitle;
-      el("printHeaderSub").textContent = t.printSub;
       el("lblPatientName").textContent = t.patientName;
       el("patientName").placeholder = t.patientNamePh;
       el("lblPatientYear").textContent = t.patientYear;
@@ -1621,8 +1501,8 @@
       el("thGrams").textContent = t.thGrams;
       el("thAction").textContent = t.thAction;
       el("clearBtn").textContent = t.clearBtn;
-      el("printBtn").textContent = t.printBtn;
-      el("shareBtn").textContent = t.shareBtn;
+      el("downloadPdfBtn").textContent = t.downloadPdfBtn;
+      el("sharePdfBtn").textContent = t.sharePdfBtn;
       el("pdfHelperTip").textContent = t.pdfTip;
       setActionFeedback("");
 
@@ -1699,9 +1579,6 @@
       });
     });
 
-    el("patientName").addEventListener("input", syncPrintPatientMeta);
-    el("patientYear").addEventListener("input", syncPrintPatientMeta);
-
     el("foodComboInput").addEventListener("input", () => {
       isFilteringTypedText = true;
       renderComboList();
@@ -1752,17 +1629,13 @@
       renderDiary();
     });
 
-    el("printBtn").addEventListener("click", () => {
-      updateReportDate();
-      window.print();
+    el("downloadPdfBtn").addEventListener("click", () => {
+      handleDownloadPdf();
     });
 
-    el("shareBtn").addEventListener("click", () => {
-      updateReportDate();
-      handleShareReport();
+    el("sharePdfBtn").addEventListener("click", () => {
+      handleSharePdf();
     });
-
-    window.addEventListener("beforeprint", syncPrintPatientMeta);
 
     // POKRETANJE APLIKACIJE
     setLanguage("sr");
