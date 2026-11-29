@@ -363,6 +363,7 @@
       border-top: 3px solid var(--green);
       padding: 12px;
       text-align: center;
+      min-width: 0;
     }
 
     .total-item.over {
@@ -472,30 +473,24 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 12mm;
+        margin: 10mm;
       }
 
       html, body {
-        width: 100%;
-        height: 100%;
+        width: 100% !important;
+        max-width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #ffffff !important;
         color: #111827 !important;
-      }
-
-      body {
-        display: flex !important;
-        flex-direction: column !important;
-        min-height: 100% !important;
+        overflow-x: hidden !important;
       }
 
       .container {
-        flex: 1 0 auto !important;
         width: 100% !important;
-        max-width: none !important;
+        max-width: 100% !important;
         margin: 0 !important;
-        padding: 0 !important;
+        padding: 0 0 64px 0 !important;
       }
 
       .no-print,
@@ -506,11 +501,12 @@
 
       .print-header {
         display: block !important;
+        width: 100% !important;
         background: #15803d !important;
         color: #ffffff !important;
-        padding: 12px 16px;
+        padding: 10px 12px;
         border-radius: 6px;
-        margin-bottom: 14px;
+        margin-bottom: 10px;
         text-align: center;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
@@ -518,19 +514,20 @@
 
       .print-header h2 {
         margin: 0;
-        font-size: 1.25rem;
-        letter-spacing: 0.5px;
+        font-size: 1.1rem;
+        letter-spacing: 0.4px;
       }
 
       .print-header p {
-        margin: 3px 0 0;
-        font-size: 0.88rem;
+        margin: 2px 0 0;
+        font-size: 0.8rem;
         opacity: 0.95;
       }
 
       .print-patient-bar {
         display: block !important;
-        margin-bottom: 14px;
+        width: 100% !important;
+        margin-bottom: 10px;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -539,28 +536,106 @@
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        font-size: 0.95rem;
+        gap: 8px;
+        font-size: 0.85rem;
         font-weight: 500;
         color: #111827 !important;
-        margin-bottom: 4px;
+        margin-bottom: 3px;
       }
 
       .print-patient-box {
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 8px;
         background: #e2e8f0 !important;
         color: #0f172a !important;
-        padding: 8px 12px;
-        font-size: 1.05rem;
+        padding: 6px 10px;
+        font-size: 0.92rem;
         font-weight: 800;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
 
-      .table-wrap,
-      .total-item,
+      .step-title {
+        font-size: 0.98rem;
+        margin: 8px 0 6px;
+      }
+
+      .totals-heading {
+        font-size: 0.92rem;
+        margin: 10px 0 6px;
+      }
+
+      .table-wrap {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      table {
+        width: 100% !important;
+        max-width: 100% !important;
+        table-layout: fixed !important;
+      }
+
+      th, td {
+        padding: 6px 5px !important;
+        font-size: 0.78rem !important;
+        word-wrap: break-word !important;
+        overflow-wrap: anywhere !important;
+      }
+
+      th {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        font-size: 0.74rem !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .totals-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        margin-bottom: 10px !important;
+        width: 100% !important;
+      }
+
+      .total-item {
+        padding: 8px 6px !important;
+        min-width: 0 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .total-label {
+        font-size: 0.76rem !important;
+      }
+
+      .total-val {
+        font-size: 1rem !important;
+      }
+
+      #gaugesRow {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        margin-top: 8px !important;
+        width: 100% !important;
+      }
+
       #gaugesRow > div {
+        min-width: 0 !important;
+        padding: 6px 4px !important;
         background: #ffffff !important;
         color: #0f172a !important;
         border: 1px solid #cbd5e1 !important;
@@ -570,16 +645,14 @@
 
       #gaugesRow > div > div:first-child {
         color: #0f172a !important;
+        font-size: 0.76rem !important;
+      }
+
+      #gaugesRow svg {
+        max-height: 76px !important;
       }
 
       #gaugesRow svg text {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      th {
-        background: #f1f5f9 !important;
-        color: #0f172a !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -588,14 +661,27 @@
       .total-item.over .total-val, .val-high { color: #b91c1c !important; }
 
       .footer-box {
-        flex-shrink: 0 !important;
-        margin-top: auto !important;
-        padding-top: 14px !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 6px 10mm !important;
+        background: #ffffff !important;
         border-top: 1px solid #cbd5e1 !important;
+        line-height: 1.25 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
-      .footer-title { color: #0f172a !important; }
-      .footer-contact { color: #0369a1 !important; }
+      .footer-box p {
+        margin: 1px 0 !important;
+      }
+
+      .footer-title { color: #0f172a !important; font-size: 0.82rem !important; }
+      .footer-contact { color: #0369a1 !important; font-size: 0.78rem !important; }
+      .footer-powered { font-size: 0.68rem !important; }
     }
   </style>
 </head>
