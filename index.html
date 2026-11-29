@@ -677,7 +677,6 @@
       <div id="gaugesRow" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:14px;"></div>
 
       <div class="actions-stack no-print">
-        <button id="undoBtn" class="action-btn btn-secondary" type="button">↩️ Obriši poslednji</button>
         <div class="actions-row">
           <button id="printBtn" class="action-btn btn-green" type="button">📄 Preuzmi / Štampaj PDF izveštaj</button>
           <button id="clearBtn" class="action-btn btn-secondary" type="button">🗑️ Isprazni kompletan dnevnik</button>
@@ -727,7 +726,6 @@
         thGrams: "Količina (g)",
         thAction: "Ukloni",
         removeBtn: "Obriši",
-        undoBtn: "↩️ Obriši poslednji",
         clearBtn: "🗑️ Isprazni kompletan dnevnik",
         printBtn: "📄 Preuzmi / Štampaj PDF izveštaj",
         loading: "Učitavanje baze...",
@@ -763,7 +761,6 @@
         thGrams: "Amount (g)",
         thAction: "Remove",
         removeBtn: "Delete",
-        undoBtn: "↩️ Remove last item",
         clearBtn: "🗑️ Clear complete diary",
         printBtn: "📄 Download / Print PDF report",
         loading: "Loading database...",
@@ -799,7 +796,6 @@
         thGrams: "Cantidad (g)",
         thAction: "Quitar",
         removeBtn: "Borrar",
-        undoBtn: "↩️ Quitar último",
         clearBtn: "🗑️ Vaciar diario completo",
         printBtn: "📄 Descargar / Imprimir informe PDF",
         loading: "Cargando base de datos...",
@@ -835,7 +831,6 @@
         thGrams: "Menge (g)",
         thAction: "Entfernen",
         removeBtn: "Löschen",
-        undoBtn: "↩️ Letzten entfernen",
         clearBtn: "🗑️ Tagebuch leeren",
         printBtn: "📄 PDF-Bericht herunterladen / drucken",
         loading: "Datenbank wird geladen...",
@@ -1092,7 +1087,6 @@
 
       renderGauges(sumK, sumP, sumNa);
 
-      el("undoBtn").disabled = diary.length === 0;
       el("clearBtn").disabled = diary.length === 0;
     }
 
@@ -1198,7 +1192,6 @@
       el("thFood").textContent = t.thFood;
       el("thGrams").textContent = t.thGrams;
       el("thAction").textContent = t.thAction;
-      el("undoBtn").textContent = t.undoBtn;
       el("clearBtn").textContent = t.clearBtn;
       el("printBtn").textContent = t.printBtn;
 
@@ -1316,13 +1309,6 @@
 
       diary.push({ food: selectedFood, grams });
       renderDiary();
-    });
-
-    el("undoBtn").addEventListener("click", () => {
-      if (diary.length > 0) {
-        diary.pop();
-        renderDiary();
-      }
     });
 
     el("clearBtn").addEventListener("click", () => {
