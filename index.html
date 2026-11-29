@@ -108,7 +108,7 @@
       font-weight: 400;
     }
 
-    /* OZBILJAN ZAGLAVLJE SAMO ZA PDF / ŠTAMPU */
+    /* ZAGLAVLJE, PACIJENT I LEGENDA SAMO ZA PDF / ŠTAMPU */
     .print-header,
     .print-patient-bar,
     .print-legend-box {
@@ -474,7 +474,7 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 10mm;
+        margin: 8mm;
       }
 
       html, body {
@@ -491,7 +491,7 @@
         width: 100% !important;
         max-width: 100% !important;
         margin: 0 !important;
-        padding: 0 0 92px 0 !important;
+        padding: 0 !important;
       }
 
       .no-print,
@@ -505,30 +505,34 @@
         width: 100% !important;
         background: #15803d !important;
         color: #ffffff !important;
-        padding: 10px 12px;
+        padding: 8px 10px;
         border-radius: 6px;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
         text-align: center;
+        break-inside: avoid;
+        page-break-inside: avoid;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
 
       .print-header h2 {
         margin: 0;
-        font-size: 1.1rem;
-        letter-spacing: 0.4px;
+        font-size: 1rem;
+        letter-spacing: 0.3px;
       }
 
       .print-header p {
         margin: 2px 0 0;
-        font-size: 0.8rem;
+        font-size: 0.76rem;
         opacity: 0.95;
       }
 
       .print-patient-bar {
         display: block !important;
         width: 100% !important;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
+        break-inside: avoid;
+        page-break-inside: avoid;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -538,10 +542,10 @@
         justify-content: space-between;
         align-items: baseline;
         gap: 8px;
-        font-size: 0.85rem;
+        font-size: 0.8rem;
         font-weight: 500;
         color: #111827 !important;
-        margin-bottom: 3px;
+        margin-bottom: 2px;
       }
 
       .print-patient-box {
@@ -551,21 +555,25 @@
         gap: 8px;
         background: #e2e8f0 !important;
         color: #0f172a !important;
-        padding: 6px 10px;
-        font-size: 0.92rem;
+        padding: 5px 8px;
+        font-size: 0.88rem;
         font-weight: 800;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
 
       .step-title {
-        font-size: 0.98rem;
-        margin: 8px 0 6px;
+        font-size: 0.9rem;
+        margin: 6px 0 4px;
+        break-after: avoid;
+        page-break-after: avoid;
       }
 
       .totals-heading {
-        font-size: 0.92rem;
-        margin: 10px 0 6px;
+        font-size: 0.86rem;
+        margin: 8px 0 4px;
+        break-after: avoid;
+        page-break-after: avoid;
       }
 
       .table-wrap {
@@ -585,17 +593,27 @@
         table-layout: fixed !important;
       }
 
+      thead {
+        display: table-header-group;
+      }
+
       th, td {
-        padding: 6px 5px !important;
-        font-size: 0.78rem !important;
+        padding: 4px 5px !important;
+        font-size: 0.74rem !important;
+        line-height: 1.25 !important;
         word-wrap: break-word !important;
         overflow-wrap: anywhere !important;
+      }
+
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
 
       th {
         background: #f1f5f9 !important;
         color: #0f172a !important;
-        font-size: 0.74rem !important;
+        font-size: 0.72rem !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -603,13 +621,15 @@
       .totals-grid {
         display: grid !important;
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 8px !important;
-        margin-bottom: 10px !important;
+        gap: 6px !important;
+        margin-bottom: 8px !important;
         width: 100% !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
 
       .total-item {
-        padding: 8px 6px !important;
+        padding: 6px 5px !important;
         min-width: 0 !important;
         background: #ffffff !important;
         color: #0f172a !important;
@@ -619,24 +639,27 @@
       }
 
       .total-label {
-        font-size: 0.76rem !important;
+        font-size: 0.72rem !important;
       }
 
       .total-val {
-        font-size: 1rem !important;
+        font-size: 0.92rem !important;
+        margin-top: 2px !important;
       }
 
       #gaugesRow {
         display: grid !important;
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 8px !important;
-        margin-top: 8px !important;
+        gap: 6px !important;
+        margin-top: 6px !important;
         width: 100% !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
 
       #gaugesRow > div {
         min-width: 0 !important;
-        padding: 6px 4px !important;
+        padding: 4px !important;
         background: #ffffff !important;
         color: #0f172a !important;
         border: 1px solid #cbd5e1 !important;
@@ -646,11 +669,12 @@
 
       #gaugesRow > div > div:first-child {
         color: #0f172a !important;
-        font-size: 0.76rem !important;
+        font-size: 0.72rem !important;
+        margin-bottom: 1px !important;
       }
 
       #gaugesRow svg {
-        max-height: 76px !important;
+        max-height: 64px !important;
       }
 
       #gaugesRow svg text {
@@ -663,15 +687,14 @@
 
       .print-legend-box {
         display: block !important;
-        position: fixed !important;
-        bottom: 44px !important;
-        left: 10mm !important;
-        right: 10mm !important;
-        font-size: 0.68rem !important;
-        line-height: 1.3 !important;
+        margin-top: 12px !important;
+        padding-top: 8px !important;
+        font-size: 0.7rem !important;
+        line-height: 1.35 !important;
         color: #334155 !important;
         background: #ffffff !important;
-        padding-top: 4px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -679,8 +702,8 @@
       .print-legend-title {
         font-weight: 800 !important;
         color: #0f172a !important;
-        font-size: 0.72rem !important;
-        margin-bottom: 2px !important;
+        font-size: 0.74rem !important;
+        margin-bottom: 3px !important;
         text-transform: uppercase;
       }
 
@@ -692,23 +715,22 @@
       }
 
       .print-legend-disclaimer {
-        margin-top: 3px !important;
-        font-size: 0.66rem !important;
+        margin-top: 6px !important;
+        font-size: 0.68rem !important;
         color: #475569 !important;
         text-align: center !important;
       }
 
       .footer-box {
-        position: fixed !important;
-        bottom: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
+        position: static !important;
         width: 100% !important;
-        margin: 0 !important;
-        padding: 4px 10mm !important;
+        margin-top: 14px !important;
+        padding: 8px 0 0 0 !important;
         background: #ffffff !important;
         border-top: 1px solid #cbd5e1 !important;
-        line-height: 1.2 !important;
+        line-height: 1.25 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
