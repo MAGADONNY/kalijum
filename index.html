@@ -488,6 +488,7 @@
       }
 
       .container {
+        position: relative !important;
         width: 100% !important;
         max-width: 100% !important;
         margin: 0 !important;
@@ -501,25 +502,18 @@
       }
 
       .print-header {
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        gap: 12px !important;
+        display: block !important;
         width: 100% !important;
         background: #15803d !important;
         color: #ffffff !important;
-        padding: 8px 12px !important;
+        padding: 10px 12px !important;
         border-radius: 6px !important;
-        margin-bottom: 8px !important;
+        margin-bottom: 10px !important;
+        text-align: center !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
-      }
-
-      .print-header-text {
-        flex: 1 1 auto !important;
-        text-align: center !important;
       }
 
       .print-header h2 {
@@ -535,26 +529,33 @@
       }
 
       .print-qr-box {
-        flex: 0 0 auto !important;
+        position: absolute !important;
+        top: 6px !important;
+        right: 10px !important;
+        z-index: 20 !important;
         background: #ffffff !important;
-        padding: 3px !important;
+        padding: 4px !important;
         border-radius: 4px !important;
+        border: 1px solid #cbd5e1 !important;
         line-height: 0 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
 
       .print-qr-box img {
         display: block !important;
-        width: 56px !important;
-        height: 56px !important;
+        width: 84px !important;
+        height: 84px !important;
         object-fit: contain !important;
       }
 
       .print-patient-bar {
         display: block !important;
         width: 100% !important;
-        margin-bottom: 8px;
+        margin-top: 22px !important;
+        margin-bottom: 8px !important;
         break-inside: avoid;
         page-break-inside: avoid;
         -webkit-print-color-adjust: exact;
@@ -566,6 +567,7 @@
         justify-content: space-between;
         align-items: baseline;
         gap: 8px;
+        padding-right: 96px !important;
         font-size: 0.8rem;
         font-weight: 500;
         color: #111827 !important;
@@ -801,13 +803,13 @@
 
     <!-- ZAGLAVLJE SAMO ZA PDF / ŠTAMPU -->
     <div class="print-header" id="printHeader">
-      <div class="print-header-text">
-        <h2 id="printHeaderTitle">DNEVNIK ISHRANE I UNOSA MINERALA</h2>
-        <p id="printHeaderSub">Izveštaj dnevnog unosa kalijuma, fosfora i natrijuma</p>
-      </div>
-      <div class="print-qr-box">
-        <img src="./qr.jpg" alt="QR kod" />
-      </div>
+      <h2 id="printHeaderTitle">DNEVNIK ISHRANE I UNOSA MINERALA</h2>
+      <p id="printHeaderSub">Izveštaj dnevnog unosa kalijuma, fosfora i natrijuma</p>
+    </div>
+
+    <!-- QR KOD U GORNJEM DESNOM UGLU (PREKO IVICE ZELENOG BOKSA) -->
+    <div class="print-qr-box" id="printQrBox">
+      <img src="./qr.jpg" alt="QR kod" />
     </div>
 
     <div class="notes-box no-print">
