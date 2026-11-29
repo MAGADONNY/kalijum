@@ -666,7 +666,8 @@
           "* NATRIJUM: Zelena boja = do 2000.00 mg  |  Crvena boja ! = preko 2000.00 mg (oko 5g soli)"
         ],
         pdfDisclaimer: "Izvestaj generisan putem AI je informativnog karaktera i ne predstavlja medicinski savet.",
-        pdfFooter: "Written by MAGICOMP  magy@usa.com  +38163310850  |  Powered by HTML & JS",
+        pdfAuthorLine: "♧♢♡♤ MAGICOMP  |  magy@usa.com  |  Tel.+38163310850",
+        pdfFooter: "Powered by HTML & JS",
         patientName: "Ime i prezime:",
         patientNamePh: "npr. Petar Petrović",
         patientYear: "Godina rođenja:",
@@ -721,7 +722,8 @@
           "* SODIUM:     Green = up to 2000.00 mg  |  Red ! = over 2000.00 mg (~5g salt)"
         ],
         pdfDisclaimer: "This AI-generated report is for informational purposes only and is not medical advice.",
-        pdfFooter: "Written by MAGICOMP  magy@usa.com  +38163310850  |  Powered by HTML & JS",
+        pdfAuthorLine: "♧♢♡♤ MAGICOMP  |  magy@usa.com  |  Tel.+38163310850",
+        pdfFooter: "Powered by HTML & JS",
         patientName: "Name and surname:",
         patientNamePh: "e.g. John Doe",
         patientYear: "Year of birth:",
@@ -776,7 +778,8 @@
           "* SODIO:    Verde = hasta 2000.00 mg  |  Rojo ! = mas de 2000.00 mg (~5g sal)"
         ],
         pdfDisclaimer: "Informe generado por IA con fines informativos; no constituye consejo medico.",
-        pdfFooter: "Written by MAGICOMP  magy@usa.com  +38163310850  |  Powered by HTML & JS",
+        pdfAuthorLine: "♧♢♡♤ MAGICOMP  |  magy@usa.com  |  Tel.+38163310850",
+        pdfFooter: "Powered by HTML & JS",
         patientName: "Nombre y apellido:",
         patientNamePh: "p. ej. Juan Pérez",
         patientYear: "Año de nacimiento:",
@@ -831,7 +834,8 @@
           "* NATRIUM:  Gruen = bis 2000.00 mg  |  Rot ! = ueber 2000.00 mg (ca. 5g Salz)"
         ],
         pdfDisclaimer: "Dieser KI-Bericht dient nur zu Informationszwecken und ersetzt keine aerztliche Beratung.",
-        pdfFooter: "Written by MAGICOMP  magy@usa.com  +38163310850  |  Powered by HTML & JS",
+        pdfAuthorLine: "♧♢♡♤ MAGICOMP  |  magy@usa.com  |  Tel.+38163310850",
+        pdfFooter: "Powered by HTML & JS",
         patientName: "Name und Vorname:",
         patientNamePh: "z. B. Max Mustermann",
         patientYear: "Geburtsjahr:",
@@ -1202,6 +1206,33 @@
         .replace(/[^\x20-\x7E]/g, " ");
     }
 
+    function renderSuitSymbolsCanvas(size = 96) {
+      const canvas = document.createElement("canvas");
+      canvas.width = size * 4;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#0f172a";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `bold ${Math.round(size * 0.72)}px "Segoe UI Symbol", "DejaVu Sans", Arial, sans-serif`;
+
+      const suits = ["♣", "♦", "♥", "♠"];
+      suits.forEach((sym, idx) => {
+        const cx = size * idx + size / 2;
+        const cy = size / 2 + 2;
+        ctx.save();
+        ctx.translate(cx, cy);
+        if (idx === 1 || idx === 3) {
+          ctx.rotate(Math.PI);
+        }
+        ctx.fillText(sym, 0, 0);
+        ctx.restore();
+      });
+
+      return canvas.toDataURL("image/png");
+    }
+
     function loadQrImageDataUrl() {
       return new Promise((resolve) => {
         const img = new Image();
@@ -1399,9 +1430,9 @@
         }
       });
 
-      // 5. Legenda, napomena i futer
+      // 5. Legenda i napomena
       let legY = (doc.lastAutoTable?.finalY || nextY + 25) + 8;
-      if (legY > pageHeight - 44) {
+      if (legY > pageHeight - 54) {
         doc.addPage();
         legY = 16;
       }
@@ -1418,17 +1449,38 @@
         doc.text(sanitizePdfAscii(line), margin, legY + 4.5 + idx * 3.8);
       });
 
-      const discY = legY + 18;
+      const discY = legY + 17;
       doc.setFont("helvetica", "normal");
       doc.setFontSize(7.5);
       doc.setTextColor(100, 116, 139);
       doc.text(sanitizePdfAscii(t.pdfDisclaimer), pageWidth / 2, discY, { align: "center" });
 
+      // 6. Futer na dnu stranice: linija podataka o autoru sa simbolima ispred MAGICOMP
+      const footerH = 12;
+      const footerY = pageHeight - margin - footerH;
+
       doc.setFillColor(226, 232, 240);
-      doc.rect(margin, discY + 3, contentWidth, 7, "F");
-      doc.setTextColor(30, 41, 59);
-      doc.setFontSize(7.5);
-      doc.text(sanitizePdfAscii(t.pdfFooter), pageWidth / 2, discY + 7.5, { align: "center" });
+      doc.rect(margin, footerY, contentWidth, footerH, "F");
+
+      const suitsImg = renderSuitSymbolsCanvas(80);
+      const suitsW = 14;
+      const suitsH = 3.5;
+      const brandText = "MAGICOMP  |  magy@usa.com  |  Tel.+38163310850";
+
+      doc.setTextColor(15, 23, 42);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8);
+      const brandTextW = doc.getTextWidth(brandText);
+      const totalLineW = suitsW + 2 + brandTextW;
+      const startX = pageWidth / 2 - totalLineW / 2;
+
+      doc.addImage(suitsImg, "PNG", startX, footerY + 1.8, suitsW, suitsH);
+      doc.text(brandText, startX + suitsW + 2, footerY + 4.6);
+
+      doc.setTextColor(71, 85, 105);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7);
+      doc.text(sanitizePdfAscii(t.pdfFooter), pageWidth / 2, footerY + 9.4, { align: "center" });
 
       const safeFileNamePart = (cleanName || "Izvestaj").replace(/[^A-Za-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "Izvestaj";
       const fileName = `Izvestaj_${safeFileNamePart}.pdf`;
