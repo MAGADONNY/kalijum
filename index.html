@@ -444,7 +444,8 @@
     .footer-box {
       text-align: center;
       line-height: 1.4;
-      margin-top: 24px;
+      margin-top: 32px;
+      padding-top: 12px;
     }
 
     .footer-box p {
@@ -466,17 +467,42 @@
       font-size: 0.78rem;
     }
 
-    /* PODEŠAVANJA ZA PDF I ŠTAMPANJE */
+    /* PODEŠAVANJA ZA A4 PDF I ŠTAMPANJE */
     @media print {
-      body {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
         background: #ffffff !important;
         color: #111827 !important;
-        padding-bottom: 0 !important;
       }
+
+      body {
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: 100% !important;
+      }
+
+      .container {
+        flex: 1 0 auto !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
       .no-print,
-      .hero {
+      .hero,
+      #patientPrintBar {
         display: none !important;
       }
+
       .print-header {
         display: block !important;
         background: #15803d !important;
@@ -488,35 +514,32 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
+
       .print-header h2 {
         margin: 0;
         font-size: 1.25rem;
         letter-spacing: 0.5px;
       }
+
       .print-header p {
         margin: 3px 0 0;
         font-size: 0.88rem;
         opacity: 0.95;
       }
-      .patient-bar {
-        background: #e2e8f0 !important;
-        color: #0f172a !important;
-        border: 1px solid #cbd5e1 !important;
-        grid-template-columns: 1.5fr 1fr auto !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+
+      .print-patient-meta {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.35);
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: #ffffff !important;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
       }
-      .patient-field label,
-      .patient-date {
-        color: #0f172a !important;
-      }
-      .patient-field input {
-        background: transparent !important;
-        color: #0f172a !important;
-        border: none !important;
-        padding: 2px 0 !important;
-        font-weight: 800 !important;
-      }
+
       .table-wrap,
       .total-item,
       #gaugesRow > div {
@@ -526,22 +549,35 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
+
       #gaugesRow > div > div:first-child {
         color: #0f172a !important;
       }
+
       #gaugesRow svg text {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
+
       th {
         background: #f1f5f9 !important;
         color: #0f172a !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
+
       .total-val, .val-ok { color: #15803d !important; }
       .total-item.over .total-val, .val-high { color: #b91c1c !important; }
+
+      .footer-box {
+        flex-shrink: 0 !important;
+        margin-top: auto !important;
+        padding-top: 14px !important;
+        border-top: 1px solid #cbd5e1 !important;
+      }
+
       .footer-title { color: #0f172a !important; }
+      .footer-contact { color: #0369a1 !important; }
     }
   </style>
 </head>
@@ -575,10 +611,11 @@
       <p class="subtitle" id="appSubtitle">provera nivoa minerala u namirnicama sa zbirom dnevnog unosa</p>
     </header>
 
-    <!-- OZBILJAN ZAGLAVLJE ZA PDF / ŠTAMPU -->
+    <!-- OZBILJAN ZAGLAVLJE SAMO ZA PDF / ŠTAMPU -->
     <div class="print-header" id="printHeader">
       <h2 id="printHeaderTitle">DNEVNIK ISHRANE I UNOSA MINERALA</h2>
       <p id="printHeaderSub">Izveštaj dnevnog unosa kalijuma, fosfora i natrijuma</p>
+      <div class="print-patient-meta" id="printPatientMeta"></div>
     </div>
 
     <div class="notes-box no-print">
@@ -685,10 +722,10 @@
       </div>
     </section>
 
-    <hr class="divider" />
+    <hr class="divider no-print" />
 
     <!-- FUTER -->
-    <footer class="footer-box">
+    <footer class="footer-box" id="appFooter">
       <p class="footer-title">♣️♦️♥️♠️ MAGICOMP &amp; AI Gemini</p>
       <p class="footer-contact">magy@usa.com &nbsp;&nbsp;|&nbsp;&nbsp; Tel.+38163310850</p>
       <p class="footer-powered">Powered by HTML &amp; PYTHON</p>
@@ -712,6 +749,7 @@
         patientYear: "Godina rođenja:",
         patientYearPh: "npr. 1965",
         reportDate: "Datum:",
+        notProvided: "—",
         unitNote: "⚠️ Vrednosti minerala u tabeli su izražene u miligramima (mg) na 100 grama namirnice.",
         dailyNote: "ℹ️ Preporučeni dnevni unos: Kalijum 1200-1500mg | Fosfor 800-1000mg | Natrijum max 1500-2000mg",
         step1Title: "🔍 Korak 1: Izaberite namirnicu (Lista je sortirana po abecedi A-Z)",
@@ -747,6 +785,7 @@
         patientYear: "Year of birth:",
         patientYearPh: "e.g. 1965",
         reportDate: "Date:",
+        notProvided: "—",
         unitNote: "⚠️ Mineral values are expressed in milligrams (mg) per 100 grams of cleaned, raw food.",
         dailyNote: "ℹ️ Recommended daily intake: Potassium 1200-1500mg | Phosphorus 800-1000mg | Sodium max 1500-2000mg",
         step1Title: "🔍 Step 1: Type or select food (A-Z sorted):",
@@ -782,6 +821,7 @@
         patientYear: "Año de nacimiento:",
         patientYearPh: "p. ej. 1965",
         reportDate: "Fecha:",
+        notProvided: "—",
         unitNote: "⚠️ Los valores de minerales se expresan en miligramos (mg) por cada 100 gramos de alimento limpio y crudo.",
         dailyNote: "ℹ️ Ingesta diaria recomendada: Potasio 1200-1500mg | Fósforo 800-1000mg | Sodio máx 1500-2000mg",
         step1Title: "🔍 Paso 1: Escriba o elija un alimento (Ordenado A-Z):",
@@ -817,6 +857,7 @@
         patientYear: "Geburtsjahr:",
         patientYearPh: "z. B. 1965",
         reportDate: "Datum:",
+        notProvided: "—",
         unitNote: "⚠️ Die Mineralstoffwerte sind in Milligramm (mg) pro 100 Gramm gereinigter, roher Lebensmittel angegeben.",
         dailyNote: "ℹ️ Empfohlene tägliche Aufnahme: Kalium 1200-1500mg | Phosphor 800-1000mg | Natrium max 1500-2000mg",
         step1Title: "🔍 Schritt 1: Lebensmittel eingeben oder wählen (A-Z sortiert):",
@@ -853,12 +894,30 @@
 
     const el = (id) => document.getElementById(id);
 
-    // AUTOMATSKI UPIŠI DANAŠNJI DATUM ZA IZVEŠTAJ
-    function updateReportDate() {
+    // AUTOMATSKI UPIŠI DANAŠNJI DATUM I AŽURIRAJ ZAGLAVLJE ZA ŠTAMPU
+    function syncPrintPatientMeta() {
+      const t = I18N[currentLang] || I18N.sr;
       const dateEl = el("reportDateVal");
-      if (!dateEl) return;
+      const metaEl = el("printPatientMeta");
       const now = new Date();
-      dateEl.textContent = now.toLocaleDateString(currentLang === "sr" ? "sr-RS" : currentLang);
+      const dateStr = now.toLocaleDateString(currentLang === "sr" ? "sr-RS" : currentLang);
+
+      if (dateEl) {
+        dateEl.textContent = dateStr;
+      }
+
+      if (metaEl) {
+        const nameVal = (el("patientName")?.value || "").trim() || t.notProvided;
+        const yearVal = (el("patientYear")?.value || "").trim() || t.notProvided;
+        metaEl.innerHTML =
+          `<span>${t.patientName} <strong>${nameVal}</strong></span>` +
+          `<span>${t.patientYear} <strong>${yearVal}</strong></span>` +
+          `<span>${t.reportDate} <strong>${dateStr}</strong></span>`;
+      }
+    }
+
+    function updateReportDate() {
+      syncPrintPatientMeta();
     }
 
     function toNum(v) {
@@ -1269,6 +1328,9 @@
       });
     });
 
+    el("patientName").addEventListener("input", syncPrintPatientMeta);
+    el("patientYear").addEventListener("input", syncPrintPatientMeta);
+
     el("foodComboInput").addEventListener("input", () => {
       isFilteringTypedText = true;
       renderComboList();
@@ -1321,6 +1383,8 @@
       updateReportDate();
       window.print();
     });
+
+    window.addEventListener("beforeprint", syncPrintPatientMeta);
 
     // POKRETANJE APLIKACIJE
     setLanguage("sr");
