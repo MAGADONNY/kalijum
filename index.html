@@ -1191,6 +1191,84 @@
         renderSingleGauge(nLbl, ukN, 2500, LIMITS.na);
     }
 
+    // KRUŽNI NIVELATOR ZA PDF (CANVAS PNG)
+    function renderPdfGaugeDataUrl(label, value, defaultMax, limitVal) {
+      const w = 280, h = 168;
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+
+      // Pozadina kartice
+      ctx.fillStyle = "#1e2430";
+      ctx.beginPath();
+      ctx.roundRect(0, 0, w, h, 14);
+      ctx.fill();
+
+      // Naslov minerala
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 18px Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(sanitizePdfAscii(label), w / 2, 22);
+
+      const safeVal = Math.max(0, Number(value) || 0);
+      const maxVal = Math.max(defaultMax, safeVal * 1.2);
+      const ratio = Math.min(1, safeVal / maxVal);
+      const isOver = safeVal > limitVal;
+      const barColor = isOver ? "#FF4B4B" : "#2ECC71";
+
+      const cx = w / 2;
+      const cy = 124;
+      const r = 74;
+      const lineW = 16;
+
+      // Pozadinski polukrug
+      ctx.strokeStyle = "#2c3545";
+      ctx.lineWidth = lineW;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, Math.PI, 0, false);
+      ctx.stroke();
+
+      // Popunjeni luk vrednosti
+      if (ratio > 0) {
+        ctx.strokeStyle = barColor;
+        ctx.lineWidth = lineW;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, Math.PI, Math.PI + ratio * Math.PI, false);
+        ctx.stroke();
+      }
+
+      // Crvena oznaka praga limita
+      const threshRatio = Math.min(1, limitVal / maxVal);
+      const threshAngle = Math.PI + threshRatio * Math.PI;
+      const tInner = r - 11;
+      const tOuter = r + 11;
+      ctx.strokeStyle = "#FF4B4B";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(cx + tInner * Math.cos(threshAngle), cy + tInner * Math.sin(threshAngle));
+      ctx.lineTo(cx + tOuter * Math.cos(threshAngle), cy + tOuter * Math.sin(threshAngle));
+      ctx.stroke();
+
+      // Vrednost u sredini luka
+      const formattedVal = Number.isInteger(safeVal) ? String(safeVal) : safeVal.toFixed(1);
+      ctx.fillStyle = barColor;
+      ctx.font = "bold 22px Arial, sans-serif";
+      ctx.fillText(`${formattedVal} mg`, cx, cy - 12);
+
+      // Oznake 0 i maksimum
+      ctx.fillStyle = "#9aa5b1";
+      ctx.font = "14px Arial, sans-serif";
+      ctx.fillText("0", cx - r, cy + 22);
+      ctx.fillText(String(Math.round(maxVal)), cx + r, cy + 22);
+
+      return canvas.toDataURL("image/png");
+    }
+
     // POMOĆNE FUNKCIJE ZA PRAVI PDF (jsPDF)
     function sanitizePdfAscii(str) {
       const map = {
@@ -1375,8 +1453,32 @@
         }
       });
 
-      // 4. Rezime dnevnog unosa
-      let nextY = (doc.lastAutoTable?.finalY || boxY + 25) + 8;
+      // 4. Tri kružna nivelatora odmah ispod tabele namirnica
+      let gaugesY = (doc.lastAutoTable?.finalY || boxY + 25) + 6;
+      const gaugeGap = 4;
+      const gaugeW = (contentWidth - gaugeGap * 2) / 3;
+      const gaugeH = gaugeW * (168 / 280);
+
+      if (gaugesY + gaugeH > pageHeight - 62) {
+        doc.addPage();
+        gaugesY = 14;
+      }
+
+      const gK = renderPdfGaugeDataUrl(t.kLabel, sumK, 2000, LIMITS.k);
+      const gP = renderPdfGaugeDataUrl(t.pLabel, sumP, 1300, LIMITS.p);
+      const gNa = renderPdfGaugeDataUrl(t.naLabel, sumNa, 2500, LIMITS.na);
+
+      doc.addImage(gK, "PNG", margin, gaugesY, gaugeW, gaugeH);
+      doc.addImage(gP, "PNG", margin + gaugeW + gaugeGap, gaugesY, gaugeW, gaugeH);
+      doc.addImage(gNa, "PNG", margin + (gaugeW + gaugeGap) * 2, gaugesY, gaugeW, gaugeH);
+
+      // 5. Rezime dnevnog unosa
+      let nextY = gaugesY + gaugeH + 7;
+      if (nextY + 34 > pageHeight - 36) {
+        doc.addPage();
+        nextY = 14;
+      }
+
       doc.setFont("helvetica", "bold");
       doc.setFontSize(9.5);
       doc.setTextColor(15, 23, 42);
@@ -1430,8 +1532,8 @@
         }
       });
 
-      // 5. Legenda i napomena
-      let legY = (doc.lastAutoTable?.finalY || nextY + 25) + 8;
+      // 6. Legenda i napomena
+      let legY = (doc.lastAutoTable?.finalY || nextY + 25) + 7;
       if (legY > pageHeight - 54) {
         doc.addPage();
         legY = 16;
@@ -1455,7 +1557,7 @@
       doc.setTextColor(100, 116, 139);
       doc.text(sanitizePdfAscii(t.pdfDisclaimer), pageWidth / 2, discY, { align: "center" });
 
-      // 6. Futer na dnu stranice: linija podataka o autoru sa simbolima ispred MAGICOMP
+      // 7. Futer na dnu stranice: linija podataka o autoru sa simbolima ispred MAGICOMP
       const footerH = 12;
       const footerY = pageHeight - margin - footerH;
 
