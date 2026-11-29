@@ -427,14 +427,20 @@
       margin-top: 14px;
     }
 
-    .actions-row {
+    .pdf-pair-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.5fr;
       gap: 10px;
+      align-items: stretch;
+    }
+
+    .pdf-pair-row button.action-btn {
+      font-size: 0.96rem;
+      padding: 12px 10px;
     }
 
     @media (max-width: 620px) {
-      .actions-row { grid-template-columns: 1fr; }
+      .pdf-pair-row { grid-template-columns: 1fr; }
     }
 
     .helper-tip {
@@ -614,14 +620,14 @@
       </div>
 
       <div class="actions-stack">
-        <button id="downloadPdfBtn" class="action-btn btn-green" type="button">📥 Preuzmi PDF izveštaj</button>
+        <div class="pdf-pair-row">
+          <button id="downloadPdfBtn" class="action-btn btn-green" type="button">📥 Preuzmi PDF</button>
+          <button id="sharePdfBtn" class="action-btn btn-blue" type="button">📤 Pošalji PDF fajl</button>
+        </div>
         <div class="helper-tip" id="pdfHelperTip">
           💡 Klikom na dugme odmah se pravi i preuzima PDF fajl (.pdf) spreman za lekara ili arhivu.
         </div>
-        <div class="actions-row">
-          <button id="sharePdfBtn" class="action-btn btn-blue" type="button">📤 Pošalji PDF fajl</button>
-          <button id="clearBtn" class="action-btn btn-secondary" type="button">🗑️ Isprazni kompletan dnevnik</button>
-        </div>
+        <button id="clearBtn" class="action-btn btn-secondary" type="button">🗑️ Isprazni kompletan dnevnik</button>
         <div class="helper-feedback" id="actionFeedback" aria-live="polite"></div>
       </div>
     </section>
@@ -683,7 +689,7 @@
         thAction: "Ukloni",
         removeBtn: "Obriši",
         clearBtn: "🗑️ Isprazni kompletan dnevnik",
-        downloadPdfBtn: "📥 Preuzmi PDF izveštaj",
+        downloadPdfBtn: "📥 Preuzmi PDF",
         sharePdfBtn: "📤 Pošalji PDF fajl",
         pdfTip: "💡 Klikom na dugme odmah se pravi i preuzima PDF fajl (.pdf) spreman za lekara ili arhivu.",
         pdfReady: (fname) => `PDF fajl „${fname}“ je napravljen i pokrenuto je preuzimanje.`,
@@ -738,7 +744,7 @@
         thAction: "Remove",
         removeBtn: "Delete",
         clearBtn: "🗑️ Clear complete diary",
-        downloadPdfBtn: "📥 Download PDF report",
+        downloadPdfBtn: "📥 Download PDF",
         sharePdfBtn: "📤 Share PDF file",
         pdfTip: "💡 Clicking the button immediately creates and downloads a PDF file (.pdf) ready for your doctor or archive.",
         pdfReady: (fname) => `PDF file “${fname}” has been created and downloaded.`,
@@ -793,7 +799,7 @@
         thAction: "Quitar",
         removeBtn: "Borrar",
         clearBtn: "🗑️ Vaciar diario completo",
-        downloadPdfBtn: "📥 Descargar informe PDF",
+        downloadPdfBtn: "📥 Descargar PDF",
         sharePdfBtn: "📤 Enviar archivo PDF",
         pdfTip: "💡 Al hacer clic se genera y descarga de inmediato un archivo PDF (.pdf) listo para su médico.",
         pdfReady: (fname) => `Se creó y descargó el archivo PDF „${fname}“.`,
@@ -848,7 +854,7 @@
         thAction: "Entfernen",
         removeBtn: "Löschen",
         clearBtn: "🗑️ Tagebuch leeren",
-        downloadPdfBtn: "📥 PDF-Bericht herunterladen",
+        downloadPdfBtn: "📥 PDF herunterladen",
         sharePdfBtn: "📤 PDF-Datei senden",
         pdfTip: "💡 Beim Klick wird sofort eine PDF-Datei (.pdf) erstellt und heruntergeladen.",
         pdfReady: (fname) => `Die PDF-Datei „${fname}“ wurde erstellt und heruntergeladen.`,
