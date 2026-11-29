@@ -1436,9 +1436,13 @@
         }
       });
 
-      // 5. Legenda i napomena
+      // 5. Legenda i napomena na dnu iznad futera
+      const footerH = 12;
+      const footerY = pageHeight - margin - footerH;
+      const discY = footerY - 4.5;
+
       let legY = (doc.lastAutoTable?.finalY || nextY + 25) + 6;
-      if (legY > pageHeight - 54) {
+      if (legY + 14 > discY - 3) {
         doc.addPage();
         legY = 16;
       }
@@ -1455,16 +1459,12 @@
         doc.text(sanitizePdfAscii(line), margin, legY + 4.5 + idx * 3.8);
       });
 
-      const discY = legY + 17;
       doc.setFont("helvetica", "normal");
       doc.setFontSize(7.5);
       doc.setTextColor(100, 116, 139);
       doc.text(sanitizePdfAscii(t.pdfDisclaimer), pageWidth / 2, discY, { align: "center" });
 
       // 6. Futer na dnu stranice: linija podataka o autoru sa simbolima ispred MAGICOMP
-      const footerH = 12;
-      const footerY = pageHeight - margin - footerH;
-
       doc.setFillColor(226, 232, 240);
       doc.rect(margin, footerY, contentWidth, footerH, "F");
 
