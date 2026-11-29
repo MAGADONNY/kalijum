@@ -109,7 +109,8 @@
     }
 
     /* OZBILJAN ZAGLAVLJE SAMO ZA PDF / ŠTAMPU */
-    .print-header {
+    .print-header,
+    .print-patient-bar {
       display: none;
     }
 
@@ -527,17 +528,34 @@
         opacity: 0.95;
       }
 
-      .print-patient-meta {
-        margin-top: 8px;
-        padding-top: 8px;
-        border-top: 1px solid rgba(255, 255, 255, 0.35);
-        font-size: 0.92rem;
-        font-weight: 700;
-        color: #ffffff !important;
+      .print-patient-bar {
+        display: block !important;
+        margin-bottom: 14px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .print-patient-labels {
         display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 14px;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #111827 !important;
+        margin-bottom: 4px;
+      }
+
+      .print-patient-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+        padding: 8px 12px;
+        font-size: 1.05rem;
+        font-weight: 800;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .table-wrap,
@@ -615,7 +633,6 @@
     <div class="print-header" id="printHeader">
       <h2 id="printHeaderTitle">DNEVNIK ISHRANE I UNOSA MINERALA</h2>
       <p id="printHeaderSub">Izveštaj dnevnog unosa kalijuma, fosfora i natrijuma</p>
-      <div class="print-patient-meta" id="printPatientMeta"></div>
     </div>
 
     <div class="notes-box no-print">
@@ -661,6 +678,18 @@
     <section id="diarySection">
       <hr class="divider" />
       <h2 class="step-title" id="tableTitle">📋 Vaš današnji dnevnik ishrane i uneti obroci</h2>
+
+      <!-- BLOK SA PODACIMA O PACIJENTU SAMO ZA PDF / ŠTAMPU -->
+      <div class="print-patient-bar" id="printPatientBar">
+        <div class="print-patient-labels">
+          <span id="printPatientCombinedLabel">Ime i prezime / godina rođenja:</span>
+          <span id="printDateLabel">Datum:</span>
+        </div>
+        <div class="print-patient-box">
+          <span id="printPatientValue">—</span>
+          <span id="printDateValue"></span>
+        </div>
+      </div>
 
       <div class="table-wrap">
         <table>
@@ -744,6 +773,7 @@
         subtitle: "provera nivoa minerala u namirnicama sa zbirom dnevnog unosa",
         printTitle: "DNEVNIK ISHRANE I UNOSA MINERALA",
         printSub: "Izveštaj dnevnog unosa kalijuma, fosfora i natrijuma",
+        printCombinedLabel: "Ime i prezime / godina rođenja:",
         patientName: "Ime i prezime:",
         patientNamePh: "npr. Petar Petrović",
         patientYear: "Godina rođenja:",
@@ -780,6 +810,7 @@
         subtitle: "mineral levels tracking with daily intake sum",
         printTitle: "DIET DIARY & MINERAL INTAKE REPORT",
         printSub: "Daily intake summary for potassium, phosphorus and sodium",
+        printCombinedLabel: "Name and surname / year of birth:",
         patientName: "Name and surname:",
         patientNamePh: "e.g. John Doe",
         patientYear: "Year of birth:",
@@ -816,6 +847,7 @@
         subtitle: "seguimiento de minerales con suma de ingesta diaria",
         printTitle: "DIARIO DE ALIMENTACIÓN Y MINERALES",
         printSub: "Informe diario de potasio, fósforo y sodio",
+        printCombinedLabel: "Nombre y apellido / año de nacimiento:",
         patientName: "Nombre y apellido:",
         patientNamePh: "p. ej. Juan Pérez",
         patientYear: "Año de nacimiento:",
@@ -852,6 +884,7 @@
         subtitle: "Überwachung des Mineralstoffgehalts mit täglicher Gesamtaufnahme",
         printTitle: "ERNÄHRUNGSTAGEBUCH & MINERALSTOFFE",
         printSub: "Tagesbericht für Kalium, Phosphor und Natrium",
+        printCombinedLabel: "Name und Vorname / Geburtsjahr:",
         patientName: "Name und Vorname:",
         patientNamePh: "z. B. Max Mustermann",
         patientYear: "Geburtsjahr:",
@@ -894,11 +927,10 @@
 
     const el = (id) => document.getElementById(id);
 
-    // AUTOMATSKI UPIŠI DANAŠNJI DATUM I AŽURIRAJ ZAGLAVLJE ZA ŠTAMPU
+    // AUTOMATSKI UPIŠI DANAŠNJI DATUM I AŽURIRAJ BLOK PACIJENTA ZA ŠTAMPU
     function syncPrintPatientMeta() {
       const t = I18N[currentLang] || I18N.sr;
       const dateEl = el("reportDateVal");
-      const metaEl = el("printPatientMeta");
       const now = new Date();
       const dateStr = now.toLocaleDateString(currentLang === "sr" ? "sr-RS" : currentLang);
 
@@ -906,13 +938,23 @@
         dateEl.textContent = dateStr;
       }
 
-      if (metaEl) {
-        const nameVal = (el("patientName")?.value || "").trim() || t.notProvided;
-        const yearVal = (el("patientYear")?.value || "").trim() || t.notProvided;
-        metaEl.innerHTML =
-          `<span>${t.patientName} <strong>${nameVal}</strong></span>` +
-          `<span>${t.patientYear} <strong>${yearVal}</strong></span>` +
-          `<span>${t.reportDate} <strong>${dateStr}</strong></span>`;
+      if (el("printPatientCombinedLabel")) {
+        el("printPatientCombinedLabel").textContent = t.printCombinedLabel;
+      }
+      if (el("printDateLabel")) {
+        el("printDateLabel").textContent = t.reportDate;
+      }
+      if (el("printDateValue")) {
+        el("printDateValue").textContent = dateStr;
+      }
+      if (el("printPatientValue")) {
+        const nameVal = (el("patientName")?.value || "").trim();
+        const yearVal = (el("patientYear")?.value || "").trim();
+        let combined = nameVal || t.notProvided;
+        if (yearVal) {
+          combined = nameVal ? `${nameVal} (${yearVal})` : `(${yearVal})`;
+        }
+        el("printPatientValue").textContent = combined;
       }
     }
 
