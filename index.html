@@ -108,8 +108,9 @@
       font-weight: 400;
     }
 
-    /* ZAGLAVLJE, PACIJENT I LEGENDA SAMO ZA PDF / ŠTAMPU */
+    /* ZAGLAVLJE, QR, PACIJENT I LEGENDA SAMO ZA PDF / ŠTAMPU */
     .print-header,
+    .print-qr-box,
     .print-patient-bar,
     .print-legend-box {
       display: none;
@@ -470,11 +471,11 @@
       font-size: 0.78rem;
     }
 
-    /* PODEŠAVANJA ZA A4 PDF I ŠTAMPANJE */
+    /* PODEŠAVANJA ZA A4 PDF, LEKARA I ARHIVU */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 8mm;
+        margin: 9mm;
       }
 
       html, body {
@@ -506,7 +507,7 @@
         width: 100% !important;
         background: #15803d !important;
         color: #ffffff !important;
-        padding: 10px 12px !important;
+        padding: 11px 14px !important;
         border-radius: 6px !important;
         margin-bottom: 10px !important;
         text-align: center !important;
@@ -518,25 +519,26 @@
 
       .print-header h2 {
         margin: 0;
-        font-size: 1rem;
-        letter-spacing: 0.3px;
+        font-size: 1.02rem;
+        letter-spacing: 0.4px;
+        font-weight: 800;
       }
 
       .print-header p {
-        margin: 2px 0 0;
+        margin: 3px 0 0;
         font-size: 0.76rem;
-        opacity: 0.95;
+        opacity: 0.96;
       }
 
       .print-qr-box {
+        display: block !important;
         position: absolute !important;
         top: 6px !important;
-        right: 10px !important;
+        right: 8px !important;
         z-index: 20 !important;
         background: #ffffff !important;
         padding: 4px !important;
         border-radius: 4px !important;
-        border: 1px solid #cbd5e1 !important;
         line-height: 0 !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
@@ -546,16 +548,24 @@
 
       .print-qr-box img {
         display: block !important;
-        width: 84px !important;
-        height: 84px !important;
+        width: 88px !important;
+        height: 88px !important;
         object-fit: contain !important;
+      }
+
+      .step-title {
+        font-size: 0.9rem;
+        margin: 10px 0 6px;
+        color: #0f172a !important;
+        break-after: avoid;
+        page-break-after: avoid;
       }
 
       .print-patient-bar {
         display: block !important;
         width: 100% !important;
-        margin-top: 22px !important;
-        margin-bottom: 8px !important;
+        margin-top: 32px !important;
+        margin-bottom: 12px !important;
         break-inside: avoid;
         page-break-inside: avoid;
         -webkit-print-color-adjust: exact;
@@ -567,11 +577,11 @@
         justify-content: space-between;
         align-items: baseline;
         gap: 8px;
-        padding-right: 96px !important;
+        padding-right: 102px !important;
         font-size: 0.8rem;
         font-weight: 500;
         color: #111827 !important;
-        margin-bottom: 2px;
+        margin-bottom: 3px;
       }
 
       .print-patient-box {
@@ -581,23 +591,18 @@
         gap: 8px;
         background: #e2e8f0 !important;
         color: #0f172a !important;
-        padding: 5px 8px;
-        font-size: 0.88rem;
+        padding: 6px 10px;
+        border-radius: 4px;
+        font-size: 0.9rem;
         font-weight: 800;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
 
-      .step-title {
-        font-size: 0.9rem;
-        margin: 6px 0 4px;
-        break-after: avoid;
-        page-break-after: avoid;
-      }
-
       .totals-heading {
-        font-size: 0.86rem;
-        margin: 8px 0 4px;
+        font-size: 0.88rem;
+        margin: 12px 0 6px;
+        color: #0f172a !important;
         break-after: avoid;
         page-break-after: avoid;
       }
@@ -609,6 +614,7 @@
         background: #ffffff !important;
         color: #0f172a !important;
         border: 1px solid #cbd5e1 !important;
+        border-radius: 6px !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -624,9 +630,9 @@
       }
 
       th, td {
-        padding: 4px 5px !important;
-        font-size: 0.74rem !important;
-        line-height: 1.25 !important;
+        padding: 5px 6px !important;
+        font-size: 0.75rem !important;
+        line-height: 1.3 !important;
         word-wrap: break-word !important;
         overflow-wrap: anywhere !important;
       }
@@ -639,7 +645,7 @@
       th {
         background: #f1f5f9 !important;
         color: #0f172a !important;
-        font-size: 0.72rem !important;
+        font-size: 0.73rem !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -647,19 +653,20 @@
       .totals-grid {
         display: grid !important;
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 6px !important;
-        margin-bottom: 8px !important;
+        gap: 8px !important;
+        margin-bottom: 10px !important;
         width: 100% !important;
         break-inside: avoid;
         page-break-inside: avoid;
       }
 
       .total-item {
-        padding: 6px 5px !important;
+        padding: 7px 6px !important;
         min-width: 0 !important;
         background: #ffffff !important;
         color: #0f172a !important;
         border: 1px solid #cbd5e1 !important;
+        border-radius: 6px !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -669,15 +676,15 @@
       }
 
       .total-val {
-        font-size: 0.92rem !important;
+        font-size: 0.94rem !important;
         margin-top: 2px !important;
       }
 
       #gaugesRow {
         display: grid !important;
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 6px !important;
-        margin-top: 6px !important;
+        gap: 8px !important;
+        margin-top: 8px !important;
         width: 100% !important;
         break-inside: avoid;
         page-break-inside: avoid;
@@ -685,10 +692,11 @@
 
       #gaugesRow > div {
         min-width: 0 !important;
-        padding: 4px !important;
+        padding: 5px !important;
         background: #ffffff !important;
         color: #0f172a !important;
         border: 1px solid #cbd5e1 !important;
+        border-radius: 6px !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -700,7 +708,7 @@
       }
 
       #gaugesRow svg {
-        max-height: 64px !important;
+        max-height: 66px !important;
       }
 
       #gaugesRow svg text {
@@ -713,12 +721,14 @@
 
       .print-legend-box {
         display: block !important;
-        margin-top: 12px !important;
-        padding-top: 8px !important;
-        font-size: 0.7rem !important;
-        line-height: 1.35 !important;
+        margin-top: 14px !important;
+        padding: 8px 10px !important;
+        background: #f8fafc !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 6px !important;
+        font-size: 0.71rem !important;
+        line-height: 1.4 !important;
         color: #334155 !important;
-        background: #ffffff !important;
         break-inside: avoid;
         page-break-inside: avoid;
         -webkit-print-color-adjust: exact;
@@ -754,7 +764,7 @@
         padding: 8px 0 0 0 !important;
         background: #ffffff !important;
         border-top: 1px solid #cbd5e1 !important;
-        line-height: 1.25 !important;
+        line-height: 1.3 !important;
         break-inside: avoid;
         page-break-inside: avoid;
         -webkit-print-color-adjust: exact;
@@ -853,8 +863,7 @@
 
     <!-- DNEVNIK, ZBIR, NIVELATORI, PODACI O PACIJENTU I AKCIJE -->
     <section id="diarySection">
-      <hr class="divider" />
-      <h2 class="step-title" id="tableTitle">📋 Vaš današnji dnevnik ishrane i uneti obroci</h2>
+      <hr class="divider no-print" />
 
       <!-- BLOK SA PODACIMA O PACIJENTU SAMO ZA PDF / ŠTAMPU -->
       <div class="print-patient-bar" id="printPatientBar">
@@ -867,6 +876,8 @@
           <span id="printDateValue"></span>
         </div>
       </div>
+
+      <h2 class="step-title" id="tableTitle">📋 Vaš današnji dnevnik ishrane i uneti obroci</h2>
 
       <div class="table-wrap">
         <table>
@@ -971,7 +982,7 @@
         step1Title: "🔍 Korak 1: Izaberite namirnicu (Lista je sortirana po abecedi A-Z)",
         comboPlaceholder: "Ukucaj ili izaberi namirnicu...",
         step2Title: "⚖️ Korak 2: Upišite količinu namirnice u gramima",
-        tableTitle: "📋 Vaš današnji dnevnik ishrane i uneti obroci",
+        tableTitle: "Vaš današnji dnevnik ishrane i uneti obroci",
         totalsHeading: "📊 UKUPAN DNEVNI ZBIR SVIH UNETIH OBROKA:",
         addBtn: "➕ Dodaj obrok u moj dnevnik",
         kLabel: "Kalijum (mg)",
@@ -1008,7 +1019,7 @@
         step1Title: "🔍 Step 1: Type or select food (A-Z sorted):",
         comboPlaceholder: "Type or select a food item...",
         step2Title: "⚖️ Step 2: Enter the amount of food consumed (in grams):",
-        tableTitle: "📋 Your daily diet log and entered meals",
+        tableTitle: "Your daily diet log and entered meals",
         totalsHeading: "📊 TOTAL DAILY SUM OF ALL ENTERED MEALS:",
         addBtn: "➕ Add meal to my diary",
         kLabel: "Potassium (mg)",
@@ -1045,7 +1056,7 @@
         step1Title: "🔍 Paso 1: Escriba o elija un alimento (Ordenado A-Z):",
         comboPlaceholder: "Escribe o elige un alimento...",
         step2Title: "⚖️ Paso 2: Ingrese la cantidad de alimento (en gramos):",
-        tableTitle: "📋 Su registro diario de dieta y comidas ingresadas",
+        tableTitle: "Su registro diario de dieta y comidas ingresadas",
         totalsHeading: "📊 SUMA TOTAL DIARIA DE TODAS LAS COMIDAS INGRESADAS:",
         addBtn: "➕ Añadir comida a mi diario",
         kLabel: "Potasio (mg)",
@@ -1082,7 +1093,7 @@
         step1Title: "🔍 Schritt 1: Lebensmittel eingeben oder wählen (A-Z sortiert):",
         comboPlaceholder: "Lebensmittel eingeben oder wählen...",
         step2Title: "⚖️ Schritt 2: Verzehrte Menge in Gramm eingeben:",
-        tableTitle: "📋 Ihr tägliches Ernährungsprotokoll und eingegebene Mahlzeiten",
+        tableTitle: "Ihr tägliches Ernährungsprotokoll und eingegebene Mahlzeiten",
         totalsHeading: "📊 TÄGLICHE GESAMTSUMME ALLER EINGEGEBENEN MAHLZEITEN:",
         addBtn: "➕ Mahlzeit hinzufügen",
         kLabel: "Kalium (mg)",
