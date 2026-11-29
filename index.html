@@ -248,7 +248,7 @@
       cursor: pointer;
       border: none;
       width: 100%;
-      padding: 12px 14px;
+      padding: 13px 14px;
       font-size: 1.05rem;
       border-radius: 6px;
       transition: opacity 0.15s ease;
@@ -266,6 +266,11 @@
     .btn-green {
       background: var(--green);
       color: #000000;
+    }
+
+    .btn-blue {
+      background: var(--blue-link);
+      color: #07131d;
     }
 
     .btn-secondary {
@@ -438,6 +443,22 @@
       .actions-row { grid-template-columns: 1fr; }
     }
 
+    .helper-tip {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .helper-feedback {
+      font-size: 0.9rem;
+      color: var(--green);
+      font-weight: 700;
+      min-height: 1.2em;
+    }
+
     .status-note {
       font-size: 0.85rem;
       color: var(--muted);
@@ -447,13 +468,13 @@
     /* FUTER */
     .footer-box {
       text-align: center;
-      line-height: 1.4;
-      margin-top: 32px;
-      padding-top: 12px;
+      line-height: 1.65;
+      margin-top: 34px;
+      padding-top: 14px;
     }
 
     .footer-box p {
-      margin: 4px 0;
+      margin: 6px 0;
     }
 
     .footer-title {
@@ -877,7 +898,7 @@
         </div>
       </div>
 
-      <h2 class="step-title" id="tableTitle">📋 Vaš današnji dnevnik ishrane i uneti obroci</h2>
+      <h2 class="step-title" id="tableTitle">Vaš današnji dnevnik ishrane i uneti obroci</h2>
 
       <div class="table-wrap">
         <table>
@@ -941,10 +962,15 @@
       </div>
 
       <div class="actions-stack no-print">
+        <button id="printBtn" class="action-btn btn-green" type="button">📄 Napravi / Sačuvaj PDF za lekara</button>
+        <div class="helper-tip" id="pdfHelperTip">
+          💡 Kada se otvori prozor, izaberite „Sačuvaj kao PDF“ (ili „Save as PDF“) da sačuvate izveštaj u telefon ili računar.
+        </div>
         <div class="actions-row">
-          <button id="printBtn" class="action-btn btn-green" type="button">📄 Preuzmi / Štampaj PDF izveštaj</button>
+          <button id="shareBtn" class="action-btn btn-blue" type="button">📤 Podeli / Pošalji izveštaj</button>
           <button id="clearBtn" class="action-btn btn-secondary" type="button">🗑️ Isprazni kompletan dnevnik</button>
         </div>
+        <div class="helper-feedback" id="actionFeedback" aria-live="polite"></div>
       </div>
     </section>
 
@@ -993,7 +1019,12 @@
         thAction: "Ukloni",
         removeBtn: "Obriši",
         clearBtn: "🗑️ Isprazni kompletan dnevnik",
-        printBtn: "📄 Preuzmi / Štampaj PDF izveštaj",
+        printBtn: "📄 Napravi / Sačuvaj PDF za lekara",
+        shareBtn: "📤 Podeli / Pošalji izveštaj",
+        pdfTip: "💡 Kada se otvori prozor, izaberite „Sačuvaj kao PDF“ (ili „Save as PDF“) da sačuvate izveštaj.",
+        sharedOk: "Izveštaj je poslat / podeljen.",
+        copiedOk: "Tekstualni rezime je kopiran — možete ga nalepiti u poruku ili e-mail.",
+        copyFallbackErr: "Nije moguće automatski kopirati tekst na ovom uređaju.",
         loading: "Učitavanje baze...",
         loaded: (n) => `Učitano namirnica: ${n}`,
         filtered: (shown, total) => `Pronađeno: ${shown} od ${total}`,
@@ -1030,7 +1061,12 @@
         thAction: "Remove",
         removeBtn: "Delete",
         clearBtn: "🗑️ Clear complete diary",
-        printBtn: "📄 Download / Print PDF report",
+        printBtn: "📄 Create / Save PDF for doctor",
+        shareBtn: "📤 Share / Send report",
+        pdfTip: "💡 When the print dialog opens, choose “Save as PDF” to keep a copy on your device.",
+        sharedOk: "Report shared.",
+        copiedOk: "Summary copied — you can paste it into a message or email.",
+        copyFallbackErr: "Could not copy text automatically on this device.",
         loading: "Loading database...",
         loaded: (n) => `Foods loaded: ${n}`,
         filtered: (shown, total) => `Matches: ${shown} of ${total}`,
@@ -1067,7 +1103,12 @@
         thAction: "Quitar",
         removeBtn: "Borrar",
         clearBtn: "🗑️ Vaciar diario completo",
-        printBtn: "📄 Descargar / Imprimir informe PDF",
+        printBtn: "📄 Crear / Guardar PDF para el médico",
+        shareBtn: "📤 Compartir / Enviar informe",
+        pdfTip: "💡 Cuando se abra la ventana, elija „Guardar como PDF“ para guardar el informe.",
+        sharedOk: "Informe compartido.",
+        copiedOk: "Resumen copiado: puede pegarlo en un mensaje o correo.",
+        copyFallbackErr: "No se pudo copiar el texto automáticamente en este dispositivo.",
         loading: "Cargando base de datos...",
         loaded: (n) => `Alimentos cargados: ${n}`,
         filtered: (shown, total) => `Coincidencias: ${shown} de ${total}`,
@@ -1104,7 +1145,12 @@
         thAction: "Entfernen",
         removeBtn: "Löschen",
         clearBtn: "🗑️ Tagebuch leeren",
-        printBtn: "📄 PDF-Bericht herunterladen / drucken",
+        printBtn: "📄 PDF für den Arzt erstellen / speichern",
+        shareBtn: "📤 Bericht teilen / senden",
+        pdfTip: "💡 Wählen Sie im Druckfenster „Als PDF speichern“, um den Bericht zu sichern.",
+        sharedOk: "Bericht geteilt.",
+        copiedOk: "Zusammenfassung kopiert — Sie können sie in eine Nachricht oder E-Mail einfügen.",
+        copyFallbackErr: "Text konnte auf diesem Gerät nicht automatisch kopiert werden.",
         loading: "Datenbank wird geladen...",
         loaded: (n) => `Lebensmittel geladen: ${n}`,
         filtered: (shown, total) => `Treffer: ${shown} von ${total}`,
@@ -1123,6 +1169,11 @@
     let currentLang = "sr";
 
     const el = (id) => document.getElementById(id);
+
+    function setActionFeedback(msg) {
+      const fb = el("actionFeedback");
+      if (fb) fb.textContent = msg || "";
+    }
 
     // AUTOMATSKI UPIŠI DANAŠNJI DATUM I AŽURIRAJ BLOK PACIJENTA ZA ŠTAMPU
     function syncPrintPatientMeta() {
@@ -1389,6 +1440,84 @@
       el("clearBtn").disabled = diary.length === 0;
     }
 
+    // TEKSTUALNI REZIME ZA DELJENJE / SLANJE LEKARU ILI PORODICI
+    function buildReportSummaryText() {
+      const t = I18N[currentLang] || I18N.sr;
+      const nameVal = (el("patientName")?.value || "").trim();
+      const yearVal = (el("patientYear")?.value || "").trim();
+      const patientText = nameVal
+        ? (yearVal ? `${nameVal} (${yearVal})` : nameVal)
+        : (yearVal ? `(${yearVal})` : t.notProvided);
+      const dateText = (el("reportDateVal")?.textContent || "").trim();
+
+      let sumK = 0, sumP = 0, sumNa = 0;
+      const lines = diary.map((entry) => {
+        const factor = entry.grams / 100;
+        const kVal = toNum(entry.food.k) * factor;
+        const pVal = toNum(entry.food.p) * factor;
+        const naVal = toNum(entry.food.na) * factor;
+        sumK += kVal;
+        sumP += pVal;
+        sumNa += naVal;
+        return `- ${getFoodName(entry.food, currentLang)}: ${format2(entry.grams)} g`;
+      });
+
+      return [
+        t.printTitle,
+        `${t.printCombinedLabel} ${patientText}`,
+        `${t.reportDate} ${dateText}`,
+        "",
+        ...lines,
+        "",
+        `${t.kLabel}: ${format2(sumK)} mg (limit ${LIMITS.k} mg)`,
+        `${t.pLabel}: ${format2(sumP)} mg (limit ${LIMITS.p} mg)`,
+        `${t.naLabel}: ${format2(sumNa)} mg (limit ${LIMITS.na} mg)`
+      ].join("\n");
+    }
+
+    async function handleShareReport() {
+      const t = I18N[currentLang] || I18N.sr;
+      const summary = buildReportSummaryText();
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: t.printTitle,
+            text: summary
+          });
+          setActionFeedback(t.sharedOk);
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(summary);
+          setActionFeedback(t.copiedOk);
+          return;
+        }
+      } catch (_) {
+        // probaj fallback
+      }
+
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = summary;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        setActionFeedback(ok ? t.copiedOk : t.copyFallbackErr);
+      } catch (_) {
+        setActionFeedback(t.copyFallbackErr);
+      }
+    }
+
     // SVG KRUŽNI NIVELATORI
     function createArcPath(cx, cy, r, startAngleDeg, endAngleDeg) {
       const toRad = (deg) => (deg * Math.PI) / 180;
@@ -1493,6 +1622,9 @@
       el("thAction").textContent = t.thAction;
       el("clearBtn").textContent = t.clearBtn;
       el("printBtn").textContent = t.printBtn;
+      el("shareBtn").textContent = t.shareBtn;
+      el("pdfHelperTip").textContent = t.pdfTip;
+      setActionFeedback("");
 
       updateReportDate();
 
@@ -1610,17 +1742,24 @@
       if (!selectedFood || !Number.isFinite(grams) || grams <= 0) return;
 
       diary.push({ food: selectedFood, grams });
+      setActionFeedback("");
       renderDiary();
     });
 
     el("clearBtn").addEventListener("click", () => {
       diary = [];
+      setActionFeedback("");
       renderDiary();
     });
 
     el("printBtn").addEventListener("click", () => {
       updateReportDate();
       window.print();
+    });
+
+    el("shareBtn").addEventListener("click", () => {
+      updateReportDate();
+      handleShareReport();
     });
 
     window.addEventListener("beforeprint", syncPrintPatientMeta);
