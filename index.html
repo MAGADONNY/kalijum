@@ -1212,7 +1212,7 @@
       canvas.height = size;
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#0f172a";
+      ctx.fillStyle = "#000000";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.font = `bold ${Math.round(size * 0.72)}px "Segoe UI Symbol", "DejaVu Sans", Arial, sans-serif`;
@@ -1304,8 +1304,8 @@
 
       // 2. Podaci o pacijentu i datum
       const labelY = 36;
-      doc.setTextColor(30, 41, 59);
-      doc.setFont("helvetica", "normal");
+      doc.setTextColor(0, 0, 0);
+      doc.setFont("helvetica", "bold");
       doc.setFontSize(8.5);
       doc.text(sanitizePdfAscii(t.pdfPatientLabel), margin, labelY);
       doc.text(sanitizePdfAscii(t.pdfDateLabel), pageWidth - margin - 28, labelY, { align: "right" });
@@ -1314,13 +1314,13 @@
       doc.setFillColor(226, 232, 240);
       doc.rect(margin, boxY, contentWidth, 10, "F");
 
-      doc.setTextColor(15, 23, 42);
+      doc.setTextColor(0, 0, 0);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(9.5);
       doc.text(patientCombined, margin + 3, boxY + 6.5);
       doc.text(dateStr, pageWidth - margin - 3, boxY + 6.5, { align: "right" });
 
-      // 3. Tabela obroka
+      // 3. Tabela obroka (100% crni bold Courier za jasnu stampu)
       let sumK = 0, sumP = 0, sumNa = 0;
       const mealRows = diary.map((entry) => {
         const factor = entry.grams / 100;
@@ -1357,14 +1357,15 @@
         theme: "grid",
         styles: {
           font: "courier",
+          fontStyle: "bold",
           fontSize: 9.5,
-          cellPadding: 1.5,
-          textColor: [30, 41, 59]
+          cellPadding: 2.0,
+          textColor: [0, 0, 0]
         },
         headStyles: {
           font: "helvetica",
           fontSize: 8.5,
-          cellPadding: 2.0,
+          cellPadding: 2.2,
           fillColor: [52, 73, 94],
           textColor: [255, 255, 255],
           fontStyle: "bold"
@@ -1378,11 +1379,11 @@
         }
       });
 
-      // 4. Rezime dnevnog unosa
+      // 4. Rezime dnevnog unosa (100% crni bold Courier za jasnu stampu)
       let nextY = (doc.lastAutoTable?.finalY || boxY + 25) + 6;
       doc.setFont("helvetica", "bold");
       doc.setFontSize(9.5);
-      doc.setTextColor(15, 23, 42);
+      doc.setTextColor(0, 0, 0);
       doc.text(sanitizePdfAscii(t.pdfSummaryTitle), margin, nextY);
 
       const summaryRows = [
@@ -1414,16 +1415,17 @@
         theme: "grid",
         styles: {
           font: "courier",
+          fontStyle: "bold",
           fontSize: 9.5,
-          cellPadding: 1.5,
-          textColor: [30, 41, 59]
+          cellPadding: 2.0,
+          textColor: [0, 0, 0]
         },
         headStyles: {
           font: "helvetica",
           fontSize: 8.5,
-          cellPadding: 2.0,
+          cellPadding: 2.2,
           fillColor: [226, 232, 240],
-          textColor: [15, 23, 42],
+          textColor: [0, 0, 0],
           fontStyle: "bold"
         },
         didParseCell: (data) => {
@@ -1449,19 +1451,19 @@
 
       doc.setFont("courier", "bold");
       doc.setFontSize(8);
-      doc.setTextColor(30, 41, 59);
+      doc.setTextColor(0, 0, 0);
       doc.text(sanitizePdfAscii(t.pdfLegendTitle), margin, legY);
 
-      doc.setFont("courier", "normal");
+      doc.setFont("courier", "bold");
       doc.setFontSize(7.5);
-      doc.setTextColor(51, 65, 85);
+      doc.setTextColor(0, 0, 0);
       t.pdfLegendLines.forEach((line, idx) => {
         doc.text(sanitizePdfAscii(line), margin, legY + 4.5 + idx * 3.8);
       });
 
       doc.setFont("helvetica", "normal");
       doc.setFontSize(7.5);
-      doc.setTextColor(100, 116, 139);
+      doc.setTextColor(30, 41, 59);
       doc.text(sanitizePdfAscii(t.pdfDisclaimer), pageWidth / 2, discY, { align: "center" });
 
       // 6. Futer na dnu stranice: linija podataka o autoru sa simbolima ispred MAGICOMP
@@ -1473,7 +1475,7 @@
       const suitsH = 3.5;
       const brandText = "MAGICOMP  |  magy@usa.com  |  Tel.+38163310850";
 
-      doc.setTextColor(15, 23, 42);
+      doc.setTextColor(0, 0, 0);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(8);
       const brandTextW = doc.getTextWidth(brandText);
@@ -1483,7 +1485,7 @@
       doc.addImage(suitsImg, "PNG", startX, footerY + 1.8, suitsW, suitsH);
       doc.text(brandText, startX + suitsW + 2, footerY + 4.6);
 
-      doc.setTextColor(71, 85, 105);
+      doc.setTextColor(30, 41, 59);
       doc.setFont("helvetica", "normal");
       doc.setFontSize(7);
       doc.text(sanitizePdfAscii(t.pdfFooter), pageWidth / 2, footerY + 9.4, { align: "center" });
