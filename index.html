@@ -48,23 +48,25 @@
     .lang-title {
       font-size: 0.95rem;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .lang-flags {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 1.05rem;
+      gap: 6px;
+      font-size: 0.9rem;
       margin-bottom: 8px;
     }
 
     .flag-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      padding: 2px 6px;
+      background: var(--card-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
       width: auto;
-      font-size: 1.15rem;
+      font-size: 0.85rem;
+      font-weight: 700;
       line-height: 1.2;
       border-radius: 6px;
       cursor: pointer;
@@ -74,6 +76,7 @@
     .flag-btn.active {
       background: var(--card);
       border-color: var(--green);
+      color: var(--green);
       opacity: 1;
     }
 
@@ -352,8 +355,16 @@
       margin-bottom: 18px;
     }
 
+    .gauges-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
     @media (max-width: 620px) {
-      .totals-grid { grid-template-columns: 1fr; }
+      .totals-grid,
+      .gauges-row { grid-template-columns: 1fr; }
       h1 { font-size: 1.65rem; }
       .subtitle { font-size: 1rem; }
     }
@@ -499,13 +510,13 @@
     <div class="lang-top">
       <div class="lang-title">🌐 Jezik / Language / Idioma / Sprache</div>
       <div class="lang-flags">
-        <button type="button" class="flag-btn active" data-lang="sr" title="Srpski">🇷🇸</button>
+        <button type="button" class="flag-btn active" data-lang="sr" title="Srpski">SR</button>
         <span>|</span>
-        <button type="button" class="flag-btn" data-lang="en" title="English">🇬🇧</button>
+        <button type="button" class="flag-btn" data-lang="en" title="English">EN</button>
         <span>|</span>
-        <button type="button" class="flag-btn" data-lang="es" title="Español">🇪🇸</button>
+        <button type="button" class="flag-btn" data-lang="es" title="Español">ES</button>
         <span>|</span>
-        <button type="button" class="flag-btn" data-lang="de" title="Deutsch">🇩🇪</button>
+        <button type="button" class="flag-btn" data-lang="de" title="Deutsch">DE</button>
       </div>
       <div>
         <select id="langSelect" aria-label="Izbor jezika">
@@ -519,7 +530,7 @@
 
     <!-- ZAGLAVLJE NA EKRANU -->
     <header class="hero">
-      <h1 id="appTitle"> ♣️♥️♠️♦️Dnevnik Ishrane </h1>
+      <h1 id="appTitle">♣️♥️ Dnevnik Ishrane ♠️♦️</h1>
       <p class="subtitle" id="appSubtitle">provera nivoa minerala u namirnicama sa zbirom dnevnog unosa</p>
     </header>
 
@@ -601,7 +612,7 @@
       </div>
 
       <!-- KRUŽNI SVG NIVELATORI -->
-      <div id="gaugesRow" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:14px;"></div>
+      <div id="gaugesRow" class="gauges-row"></div>
 
       <!-- PODACI O PACIJENTU ZA DOKTORA I PDF -->
       <div id="patientPrintBar" class="patient-bar">
